@@ -270,6 +270,11 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(11,11,13,.9)
 .caso-cta p{font-size:13px;color:var(--tx2);margin-right:auto}
 .mob-menu-link.mob-agente{color:var(--ac)}
 @media(max-width:560px){.hero-agente{font-size:10px;gap:8px}.caso-cta .btn-p,.caso-cta .btn-g{flex:1 1 100%;justify-content:center}}
+
+/* Logo en vidrio líquido al final (vidrio.js) */
+.vidrio{position:relative;width:100%;max-width:440px;height:clamp(260px,34vw,320px);cursor:pointer;overflow:hidden;background:#0B0B0D;-webkit-tap-highlight-color:transparent}
+.vidrio .quieto{display:none;position:absolute;inset:0;margin:auto;width:144px;height:144px;object-fit:contain}
+.vidrio.sin-webgl{cursor:default}.vidrio.sin-webgl .quieto{display:block}
 </style>
 
 <style>
@@ -1028,7 +1033,7 @@ function goTo(id, idx){
       </div>
     </div>
 <div class="footer-block rv">
-      <img src="logo_animated.gif" alt="FSConsultory" style="width:144px;height:144px;object-fit:contain">
+      <div class="vidrio" role="img" aria-label="FSConsultory" title="Toca para repetir" data-logo="/vidrio-logo.png" data-fondo="#0B0B0D" data-placa="#141416" data-tinta="#F59E0B"><img class="quieto" src="logo_animated.gif" alt=""></div>
       <span class="fb-copy">© 2026 Francisco Santelices Contreras · fsconsultory.com</span>
     </div>
   </div>
@@ -1499,5 +1504,6 @@ applyLang = function(l) {
   loop();
 })();
 </script>
+<script src="/vidrio.js" defer></script>
 </body>
 </html>
