@@ -1073,15 +1073,24 @@ footer .envoltura{align-items:center}
 .reu-tit span{display:block;transition:transform .55s cubic-bezier(.2,.8,.2,1),color .4s}.reu-tit span+span{color:#5F7D84}
 .reu-flecha{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;border:1px solid #3C7383;color:var(--tinta);transition:background .35s,color .35s,border-color .35s,transform .45s cubic-bezier(.3,1.4,.5,1)}
 .reu-flecha svg{width:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
-@media (hover:hover){.reu-boton:hover .reu-tit span:first-child{transform:translateX(-2.2%)}.reu-boton:hover .reu-tit span+span{transform:translateX(2.2%);color:var(--oro)}.reu-boton:hover .reu-flecha{background:var(--oro);border-color:var(--oro);color:#08242B;transform:scale(1.1)}.reu-boton:hover .reu-flecha svg{transform:rotate(45deg)}}
-.reunion.abierta .reu-flecha{display:none}.reunion.abierta .reu-tit{font-size:clamp(36px,5.4vw,68px)}.reunion.abierta .reu-tit span+span{color:var(--oro)}
+@media (hover:hover){.reu-boton:hover .reu-tit span:first-child{transform:translateX(-2.2%)}.reu-boton:hover .reu-tit span+span{transform:translateX(2.2%);color:var(--oro)}.reu-boton:hover .reu-flecha{background:var(--oro);border-color:var(--oro);color:#08242B;transform:scale(1.1)}.reu-boton:hover .reu-flecha svg{transform:rotate(-8deg)}}
+.reunion.abierta .reu-flecha{display:none}.reunion.abierta{padding-block:clamp(36px,4vw,52px) clamp(56px,7vw,92px)}.reunion.abierta .reu-disp{margin-bottom:14px}.reunion.abierta .reu-form{margin-top:22px}.reunion.abierta .reu-tit{font-size:clamp(34px,4.2vw,54px)}@media (min-width:760px){.reunion.abierta .reu-tit span{display:inline-block}}.reunion.abierta .reu-tit span+span{color:var(--oro)}
 .reu-tx{text-wrap:balance;margin:34px 0 6px;font-size:18px;color:var(--gris)}.reu-num{margin:0;color:var(--gris);font-size:16px}.reu-num b{color:var(--tinta)}
-.reu-form{width:100%;max-width:720px;margin-top:34px;animation:sube .5s cubic-bezier(.2,.8,.2,1)}@keyframes sube{from{opacity:0;transform:translateY(16px)}}
+.reu-form{width:100%;max-width:560px;margin-top:30px;animation:sube .5s cubic-bezier(.2,.8,.2,1)}@keyframes sube{from{opacity:0;transform:translateY(16px)}}
 .reu-form[hidden]{display:none}.reu-form fieldset{margin:0 0 24px;padding:0;border:0;min-width:0}.reu-form legend{width:100%;padding:0;margin-bottom:12px;font-size:17px;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.chips label{cursor:pointer}.chips input{position:absolute;opacity:0;width:1px;height:1px}
 .chips span[data-onda]{display:block;padding:12px 18px;border-radius:99px;border:1px solid #3C7383;font-size:16px;font-weight:700;transition:background .2s,color .2s,border-color .2s}
 .chips small{font-size:14px;font-weight:600;color:var(--gris)}.chips label:hover span[data-onda]{border-color:var(--oro)}.chips input:checked+span{background:#F5F2ED;border-color:#F5F2ED;color:#0F3B47}.chips input:checked+span small{color:#4A5D62}.chips input:focus-visible+span{outline:3px solid var(--oro);outline-offset:3px}
 .reu-form .btn{margin-top:4px;border-radius:99px;border:1px solid var(--oro);font:inherit;font-weight:800;cursor:pointer}.reu-form .btn:disabled{background:transparent;border-color:var(--linea);color:var(--gris);cursor:default}
+.i-cal{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cal{max-width:430px;margin:0 auto 26px;padding:18px;border-radius:28px;background:#F5F2ED;color:#0F3B47;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.cal-cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.cal-mes{font-size:19px;font-weight:800}
+.cal-cab button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#0F3B47;cursor:pointer}.cal-cab button:hover:not(:disabled){background:#E4DDD1}.cal-cab button:disabled{opacity:.25;cursor:default}
+.cal-cab svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cal-sem,.cal-dias{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;row-gap:3px}.cal-sem span{padding:4px 0 8px;font-size:13.5px;font-weight:700;color:#5B6C70}
+.cal-dias button{width:100%;max-width:46px;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:#fff;color:#0F3B47;font:inherit;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;cursor:pointer;transition:background .2s,color .2s}
+.cal-dias button:hover:not(:disabled){background:#F0D3BC}.cal-dias button:disabled{background:transparent;color:#9AA5A5;font-weight:600;cursor:default}
+.cal-dias button[aria-pressed=true]{background:#A85F30;color:#fff}.cal button:focus-visible{outline:3px solid #A85F30;outline-offset:2px}
 .reu-nota{margin:12px 0 0;font-size:14.5px;color:var(--gris)}
 /* Pie: idea de "Stacked Circular Footer" (Spectrum UI, 21st.dev); implementación propia. */
 .pie{background:var(--negro)}
@@ -1108,7 +1117,7 @@ footer .envoltura{align-items:center}
   <div class="envoltura">
     <a class="marca" href="#inicio" aria-label="Auxilia, by FSConsultory"><svg class="iso-mini" aria-hidden="true"><use href="#iso"/></svg><b>auxilia</b><span>by FSConsultory</span></a>
     <span class="meta-logo meta-barra" role="img" aria-label="Tech Provider de Meta" title="Tech Provider de Meta"><i class="fa-brands fa-meta" aria-hidden="true"></i><span aria-hidden="true">Meta</span></span>
-    <a class="mini" href="#demo"><span class="t-desk">Agenda una demo</span><span class="t-movil"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Demo</span></a>
+    <a class="mini" href="#demo" data-agenda><span class="t-desk">Agenda una demo</span><span class="t-movil"><svg class="i-cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10.5h16M8.5 3v4M15.5 3v4"/></svg>Demo</span></a>
   </div>
 </header>
 
@@ -1142,7 +1151,7 @@ footer .envoltura{align-items:center}
         <h1 aria-label="Tu restaurante, en tu WhatsApp."><span class="fijo">Tu restaurante,</span> <span class="rota" aria-hidden="true"><span class="ve">en tu WhatsApp.</span><span>en un mensaje.</span><span>aunque no estés.</span><span>hoy, no a fin de mes.</span></span></h1>
         <p class="lead">Anota compras con una foto de la boleta y te dice cuánto vendiste, desde tu WhatsApp.</p>
         <div class="acciones">
-          <a class="btn btn-oro" href="https://wa.me/56997442005?text=Hola%2C%20vi%20la%20tarjeta%20del%20asistente%20de%20WhatsApp%20y%20quiero%20agendar%20la%20demo%20de%2030%20minutos." target="_blank" rel="noopener">Agenda una demo de 30 minutos</a>
+          <a class="btn btn-oro" href="#demo" data-agenda>Agenda una demo de 30 minutos</a>
           <a class="btn btn-linea btn-qph" href="#capacidades">Qué puede hacer
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
         </div>
@@ -1332,14 +1341,18 @@ footer .envoltura{align-items:center}
   <section class="reunion" id="demo" aria-labelledby="reu-tit">
     <div class="envoltura">
       <p class="reu-disp"><i aria-hidden="true"></i>Demo gratis de 30 minutos</p>
-      <a class="reu-boton" href="https://wa.me/56997442005?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Auxilia%20y%20quiero%20agendar%20una%20reuni%C3%B3n." target="_blank" rel="noopener" aria-describedby="reu-tx">
+      <a class="reu-boton" href="#demo" data-agenda role="button" aria-describedby="reu-tx">
         <span class="reu-tit" id="reu-tit" role="heading" aria-level="2"><span>Agendemos una</span> <span>reunión</span></span>
-        <span class="reu-flecha" data-onda aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+        <span class="reu-flecha" data-onda aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10.5h16M8.5 3v4M15.5 3v4"/></svg></span>
       </a>
       <form class="reu-form" hidden>
-        <fieldset><legend>¿Qué día te acomoda?</legend><div class="chips dias"></div></fieldset>
+        <div class="cal" role="group" aria-label="Elige el día">
+          <div class="cal-cab"><button type="button" data-m="-1" aria-label="Mes anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><b class="cal-mes" aria-live="polite"></b><button type="button" data-m="1" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button></div>
+          <div class="cal-sem" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+          <div class="cal-dias"></div>
+        </div>
         <fieldset><legend>¿En qué horario?</legend><div class="chips"><label><input type="radio" name="hora" value="en la mañana"><span data-onda>Mañana</span></label><label><input type="radio" name="hora" value="en la tarde"><span data-onda>Tarde</span></label><label><input type="radio" name="hora" value="después de las 18:00"><span data-onda>Después de las 18:00</span></label></div></fieldset>
-        <button type="submit" class="btn btn-oro" disabled><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Elige día y horario</span></button>
+        <button type="submit" class="btn btn-oro" disabled><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Elige un día</span></button>
         <p class="reu-nota">Se abre WhatsApp con el mensaje listo. Te confirmamos la hora por ahí.</p>
       </form>
       <p class="reu-tx" id="reu-tx">Míralo responder preguntas de tu propio local.</p>
@@ -1350,7 +1363,7 @@ footer .envoltura{align-items:center}
 </main>
 
 <div class="fija" id="fija" aria-hidden="true">
-  <a class="btn btn-oro" tabindex="-1" href="https://wa.me/56997442005?text=Hola%2C%20vi%20la%20p%C3%A1gina%20del%20asistente%20de%20WhatsApp%20y%20quiero%20agendar%20la%20demo%20de%2030%20minutos." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Agenda tu demo por WhatsApp</a>
+  <a class="btn btn-oro" tabindex="-1" href="#demo" data-agenda><svg class="i-cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10.5h16M8.5 3v4M15.5 3v4"/></svg>Agenda tu demo</a>
 </div>
 
 
@@ -1456,7 +1469,7 @@ footer .envoltura{align-items:center}
     fija.setAttribute('aria-hidden', on ? 'false' : 'true');
     fija.querySelector('a').tabIndex = on ? 0 : -1;
   }
-  new IntersectionObserver(function (e) { pasoHero = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; ver(); }).observe(acc);
+  new IntersectionObserver(function (e) { pasoHero = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; ver(); }, { rootMargin: '0px 0px 100000px 0px' }).observe(acc);
   new IntersectionObserver(function (e) { enCierre = e[0].isIntersecting || e[0].boundingClientRect.top < 0; ver(); }, { rootMargin: '0px 0px -10% 0px' }).observe(cierre);
 })();
 </script>
@@ -1846,23 +1859,51 @@ footer .envoltura{align-items:center}
   var c = document.querySelector('.pasa'), p = c.querySelector('.pasa-pausa');
   p.addEventListener('click', function () { var q = c.classList.toggle('quieta'); p.setAttribute('aria-pressed', q ? 'true' : 'false'); p.setAttribute('aria-label', q ? 'Reanudar las etiquetas' : 'Pausar las etiquetas'); });
 })();
-/* Agendar: día y horario viajan en un mensaje de WhatsApp. No se guarda nada en la página. */
+/* Agendar: calendario, horario y recién ahí WhatsApp, con el mensaje escrito. No se guarda nada en la página. */
 (function () {
   var s = document.getElementById('demo'), f = s && s.querySelector('.reu-form'); if (!f) return;
-  var bot = s.querySelector('.reu-boton'), env = f.querySelector('[type=submit]'), dias = f.querySelector('.dias');
-  var FER = ['1-1', '1-5', '21-5', '16-7', '15-8', '18-9', '19-9', '12-10', '31-10', '1-11', '8-12', '25-12'];
-  var hoy = new Date(), n = 0;
-  for (var i = 1; n < 6 && i < 20; i++) {
-    var d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + i, 12);
-    if (d.getDay() % 6 === 0 || FER.indexOf(d.getDate() + '-' + (d.getMonth() + 1)) >= 0) continue; n++;
-    var largo = d.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''), sem = d.toLocaleDateString('es-CL', { weekday: 'long' }), dm = d.toLocaleDateString('es-CL', { day: 'numeric', month: 'short' }).replace('.', '').replace('-', ' ');
-    var l = document.createElement('label'); l.innerHTML = '<input type="radio" name="dia"><span data-onda><b></b> <small></small></span>';
-    l.firstChild.value = largo; l.querySelector('b').textContent = sem.charAt(0).toUpperCase() + sem.slice(1); l.querySelector('small').textContent = dm; dias.appendChild(l);
+  var bot = s.querySelector('.reu-boton'), env = f.querySelector('[type=submit]'), cont = f.querySelector('.cal-dias'), mes = f.querySelector('.cal-mes'), nav = f.querySelectorAll('.cal-cab button');
+  var DIAS = 60, hoy = new Date(), min = dia(hoy, 1), max = dia(hoy, DIAS), sel = null, vista;
+  function dia(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12); }
+  function clave(d) { return d.getDate() + '-' + (d.getMonth() + 1); }
+  function texto(d, o) { return d.toLocaleDateString('es-CL', o); }
+  function largo(d) { return texto(d, { weekday: 'long' }) + ' ' + d.getDate() + ' de ' + texto(d, { month: 'long' }); }
+  /* Feriados de Chile: fijos, Semana Santa y los dos que se corren al lunes. No incluye los que se decreten después. */
+  function feriados(a) {
+    var x = ['1-1', '1-5', '21-5', '21-6', '16-7', '15-8', '18-9', '19-9', '31-10', '1-11', '8-12', '25-12'];
+    var g = a % 19, c = Math.floor(a / 100), h = (c - Math.floor(c / 4) - Math.floor((8 * c + 13) / 25) + 19 * g + 15) % 30, i = h - Math.floor(h / 28) * (1 - Math.floor(29 / (h + 1)) * Math.floor((21 - g) / 11)), k = i - (a + Math.floor(a / 4) + i + 2 - c + Math.floor(c / 4)) % 7, m = 3 + Math.floor((k + 40) / 44);
+    x.push(clave(dia(new Date(a, m - 1, k + 28 - 31 * Math.floor(m / 4)), -2)));
+    [[5, 29], [9, 12]].forEach(function (q) { var d = new Date(a, q[0], q[1], 12), w = d.getDay(); x.push(clave(dia(d, w >= 2 && w <= 4 ? 1 - w : w === 5 ? 3 : 0))); });
+    return x;
   }
-  function val(k) { var x = f.querySelector('[name=' + k + ']:checked'); return x && x.value; }
-  bot.addEventListener('click', function (e) { if (s.classList.contains('abierta')) { e.preventDefault(); return; } e.preventDefault(); setTimeout(function () { s.classList.add('abierta'); f.hidden = false; bot.removeAttribute('href'); f.querySelector('input').focus({ preventScroll: true }); }, 260); });
-  f.addEventListener('change', function () { var ok = val('dia') && val('hora'); env.disabled = !ok; env.querySelector('span').textContent = ok ? 'Pedir esta hora por WhatsApp' : (val('dia') ? 'Elige un horario' : 'Elige un día'); });
-  f.addEventListener('submit', function (e) { e.preventDefault(); if (!val('dia') || !val('hora')) return; window.open('https://wa.me/56997442005?text=' + encodeURIComponent('Hola, vi la página de Auxilia y quiero agendar una reunión. Me acomoda el ' + val('dia') + ', ' + val('hora') + '.'), '_blank', 'noopener'); });
+  function libre(d) { return d >= min && d <= max && d.getDay() % 6 !== 0 && feriados(d.getFullYear()).indexOf(clave(d)) < 0; }
+  function pintar() {
+    var a = vista.getFullYear(), m = vista.getMonth(), n = new Date(a, m + 1, 0).getDate(), t = texto(vista, { month: 'long' });
+    mes.textContent = t.charAt(0).toUpperCase() + t.slice(1) + ' ' + a; cont.textContent = '';
+    for (var i = 1; i <= n; i++) (function (d) {
+      var b = document.createElement('button'), on = !!sel && +sel === +d; b.type = 'button'; b.textContent = d.getDate(); b.disabled = !libre(d);
+      b.setAttribute('aria-label', largo(d) + (b.disabled ? ', no disponible' : '')); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (d.getDate() === 1) b.style.gridColumnStart = (d.getDay() + 6) % 7 + 1;
+      b.addEventListener('click', function () { sel = d; cont.querySelectorAll('[aria-pressed=true]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true'); listo(); });
+      cont.appendChild(b);
+    })(new Date(a, m, i, 12));
+    nav[0].disabled = new Date(a, m, 0, 12) < min; nav[1].disabled = new Date(a, m + 1, 1, 12) > max;
+  }
+  function hora() { var x = f.querySelector('[name=hora]:checked'); return x && x.value; }
+  function listo() { env.disabled = !(sel && hora()); env.querySelector('span').textContent = !sel ? 'Elige un día' : !hora() ? 'Elige un horario' : 'Enviar por WhatsApp'; }
+  var p1 = min; while (!libre(p1)) p1 = dia(p1, 1); vista = new Date(p1.getFullYear(), p1.getMonth(), 1, 12); pintar();
+  nav.forEach(function (b) { b.addEventListener('click', function () { vista = new Date(vista.getFullYear(), vista.getMonth() + Number(b.dataset.m), 1, 12); pintar(); }); });
+  cont.addEventListener('keydown', function (e) {
+    var k = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7 }[e.key]; if (!k) return; e.preventDefault();
+    var l = [].slice.call(cont.children), i = l.indexOf(document.activeElement) + k; while (l[i] && l[i].disabled) i += k; if (l[i]) l[i].focus();
+  });
+  function abrir() { s.classList.add('abierta'); f.hidden = false; bot.removeAttribute('href'); bot.setAttribute('tabindex', '-1'); }
+  document.querySelectorAll('[data-agenda]').forEach(function (b) { b.addEventListener('click', function (e) {
+    e.preventDefault(); var ya = s.classList.contains('abierta'); if (b === bot && ya) return;
+    setTimeout(function () { abrir(); s.scrollIntoView({ block: 'start' }); var x = cont.querySelector('[aria-pressed=true]') || cont.querySelector('button:not(:disabled)'); if (x) x.focus({ preventScroll: true }); }, b === bot ? 240 : 0);
+  }); });
+  f.addEventListener('change', listo);
+  f.addEventListener('submit', function (e) { e.preventDefault(); if (!sel || !hora()) return; window.open('https://wa.me/56997442005?text=' + encodeURIComponent('Hola, vi la página de Auxilia y quiero agendar una reunión. Me acomoda el ' + largo(sel) + ', ' + hora() + '.'), '_blank', 'noopener'); });
   var p = document.querySelector('.pie-form');
   if (p) p.addEventListener('submit', function (e) { e.preventDefault(); var v = p.querySelector('input').value.trim(); window.open('https://wa.me/56997442005?text=' + encodeURIComponent(v ? 'Hola, soy de ' + v + ' y quiero conocer Auxilia.' : 'Hola, quiero conocer Auxilia.'), '_blank', 'noopener'); });
 })();
