@@ -624,29 +624,6 @@ footer .envoltura{font-size:13.5px;color:var(--gris)}
 .vidrio .quieto{display:none;position:absolute;inset:0;margin:auto;width:84px;height:auto}
 .vidrio.sin-webgl{cursor:default}.vidrio.sin-webgl .quieto{display:block}
 
-/* ── Qué hace: tarjetas repartidas al hacer scroll (idea de "Card Deal", ReactHive en 21st.dev; implementación propia) ── */
-#capacidades.deal{overflow:visible;padding-block:0;border-top:1px solid var(--linea)}
-.deal-pista{position:relative}
-.deal-escena{position:relative;padding-block:clamp(56px,8vw,96px)}
-.deal-escena{overflow:hidden}
-.deal-luz{position:absolute;left:50%;top:58%;width:min(1100px,120%);height:70%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(208,138,85,.30),rgba(208,138,85,.10) 55%,rgba(208,138,85,0));opacity:var(--luz,1);pointer-events:none;filter:blur(8px)}
-.deal .grilla{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border:0;perspective:1400px}
-.deal .capacidad{border:1px solid var(--linea);border-radius:14px;background:#0D3440;box-shadow:0 18px 40px rgba(0,0,0,.45);transform-origin:50% 100%;will-change:transform,opacity}
-.deal .capacidad:hover{background:#114350}
-/* Escritorio: la escena queda fija mientras se reparten las cartas */
-@media (min-width:921px) and (min-height:640px){
-  .deal-js .deal-pista{height:calc(100vh + 6 * 42vh)}
-  .deal-js .deal-escena{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:28px}
-  .deal-js .deal .cabeza{margin-bottom:26px}
-}
-@media (min-width:921px) and (max-height:860px){.deal .capacidad .desc{display:none}.deal .capacidad{padding:22px 22px 24px}}
-@media (max-width:920px){.deal .grilla{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){.deal .grilla{grid-template-columns:minmax(0,1fr)}}
-/* Celular: cada carta cae al entrar en pantalla */
-.deal-js .deal .capacidad.cae{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s ease}
-.deal-js .deal .capacidad.cae:not(.lista){opacity:0;transform:translate3d(var(--dx,-40vw),55vh,0) rotateX(68deg) rotateY(var(--ry,35deg)) rotateZ(var(--rz,-28deg)) scale(.7)}
-@media (prefers-reduced-motion:reduce){.deal-js .deal-pista{height:auto}.deal-js .deal-escena{position:relative;height:auto}.deal .capacidad{transform:none!important;opacity:1!important}}
-
 /* ── Demo: cuatro pestañas ── */
 @media (max-width:560px){.escenas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.escenas button{white-space:nowrap;text-align:center}}
 .msg .lista-wa{display:block;margin-top:6px;padding-top:6px;border-top:1px solid rgba(134,150,160,.2);color:var(--wa-boton);font-weight:600;text-align:center}
@@ -814,76 +791,6 @@ footer .envoltura{align-items:center}
 @media (max-width:560px){.vivo{font-size:12.5px}.rota{display:grid;white-space:normal}}
 @media (prefers-reduced-motion:reduce){.rota>span{transition:none}.vivo .en-vivo::before{animation:none}}
 
-/* Herramientas de Auxilia. Solo la parte interactiva de "Syntra Hero" (Clevision, 21st.dev): núcleo isométrico que se abre
-   en cinco tarjetas al pasar el cursor. Implementación propia en CSS 3D. */
-.nucleo{position:relative;overflow:hidden;padding-block:clamp(64px,8vw,104px);background:radial-gradient(50% 55% at 50% 45%,rgba(208,138,85,.07),rgba(208,138,85,0) 70%),var(--negro);border-top:1px solid var(--linea)}
-.nucleo .envoltura{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,2.5vw,28px)}
-.nucleo-escena{position:relative;width:100%;max-width:1120px;height:640px}
-.nucleo-lineas{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.nucleo-lineas path{fill:none;stroke-linecap:round}
-.nucleo-lineas .l-base{stroke:rgba(208,138,85,.35);stroke-width:1.2;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .8s cubic-bezier(.65,0,.35,1)}
-.nucleo-lineas .l-flujo{stroke:var(--oro);stroke-width:2.4;stroke-dasharray:.012 .07;opacity:0;transition:opacity .4s ease .6s;animation:nucleo-flujo 2.4s linear infinite}
-.nucleo-escena.abierto .l-base{stroke-dashoffset:0}
-.nucleo-escena.abierto .l-flujo{opacity:.9}
-@keyframes nucleo-flujo{to{stroke-dashoffset:-.082}}
-
-.nucleo-centro{position:absolute;left:50%;top:44%;width:340px;height:340px;margin:-170px 0 0 -170px}
-.orbita{position:absolute;left:50%;top:56%;width:var(--d);height:var(--d);margin:calc(var(--d) / -2);border:1px solid rgba(208,138,85,.13);border-radius:50%;transform:rotateX(72deg) rotateZ(0deg);animation:nucleo-gira var(--t) linear infinite;pointer-events:none}
-.orbita.o1{--d:420px;--t:38s}
-.orbita.o2{--d:600px;--t:60s;border-style:dashed;border-color:rgba(208,138,85,.08);animation-direction:reverse}
-.orbita i{position:absolute;width:9px;height:9px;border-radius:50%;background:#B8703F;box-shadow:0 0 12px rgba(208,138,85,.8)}
-.orbita i:nth-child(1){left:50%;top:-5px}.orbita i:nth-child(2){left:-5px;top:50%}.orbita i:nth-child(3){right:12%;bottom:9%}
-.o2 i:nth-child(1){left:20%;top:8%}.o2 i:nth-child(2){right:-5px;top:45%}
-@keyframes nucleo-gira{to{transform:rotateX(72deg) rotateZ(360deg)}}
-
-.nucleo-core{position:absolute;inset:0;margin:0;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
-.nucleo-core:focus-visible{outline:2px solid var(--oro);outline-offset:6px}
-.iso{position:absolute;left:50%;top:52%;width:176px;height:176px;margin:-88px 0 0 -88px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(45deg);transition:transform .9s cubic-bezier(.2,.9,.2,1)}
-.placa{position:absolute;border-radius:24px;transform-style:preserve-3d;transform:translateZ(var(--z));transition:transform .8s cubic-bezier(.2,.9,.2,1.15)}
-.placa::before,.placa::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#0B2E37;border:1px solid rgba(208,138,85,.12)}
-.placa::before{transform:translateZ(-6px)}
-.placa::after{transform:translateZ(-12px);background:#08242B}
-.p1{inset:-22px;--z:0px;background:linear-gradient(135deg,#123C47,#0B2E37);border:1px solid rgba(208,138,85,.6);box-shadow:0 0 34px rgba(208,138,85,.35),inset 0 0 0 6px rgba(208,138,85,.06)}
-.p1::before{border-color:rgba(208,138,85,.55);box-shadow:0 0 22px rgba(208,138,85,.45)}
-.p2{inset:0;--z:34px;background:linear-gradient(135deg,#174450,#0F3540);border:1px solid rgba(245,242,237,.12)}
-.p3{inset:30px;--z:64px;background:linear-gradient(135deg,#1A4A57,#0F3B47);border:1px solid rgba(245,242,237,.16);display:grid;grid-template-columns:repeat(2,26px);grid-auto-rows:26px;gap:7px;place-content:center}
-.p3 i{display:block;border-radius:7px;background:linear-gradient(135deg,#E9A878,#B8703F);box-shadow:0 0 14px rgba(208,138,85,.55);transform:translateZ(2px)}
-.nucleo-escena.abierto .p2{--z:78px}
-.nucleo-escena.abierto .p3{--z:150px}
-.nucleo-escena.abierto .iso{transform:rotateX(58deg) rotateZ(45deg) translateZ(10px)}
-.nucleo-core:hover .p1{box-shadow:0 0 46px rgba(208,138,85,.5),inset 0 0 0 6px rgba(208,138,85,.08)}
-
-.nucleo-cartas{list-style:none;margin:0;padding:0}
-.carta-h{position:absolute;width:280px;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid rgba(208,138,85,.22);border-radius:16px;background:rgba(13,52,64,.92);box-shadow:0 22px 50px rgba(0,0,0,.5);
-  opacity:0;transform:translate(var(--dx),var(--dy)) scale(.82);pointer-events:none;transition:opacity .45s ease,transform .7s cubic-bezier(.2,.9,.2,1.1);transition-delay:calc(var(--n) * 70ms)}
-.nucleo-escena.abierto .carta-h{opacity:1;transform:none;pointer-events:auto}
-.c-wa{left:0;top:28px;--dx:240px;--dy:120px}
-.c-n8n{right:0;top:28px;--dx:-240px;--dy:120px}
-.c-cl{left:0;top:318px;--dx:240px;--dy:-60px}
-.c-fu{right:0;top:318px;--dx:-240px;--dy:-60px}
-.c-el{left:calc(50% - 140px);bottom:0;--dx:0px;--dy:-120px}
-.carta-logo{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#0F3540;border:1px solid var(--linea)}
-.carta-logo svg{width:26px;height:26px}
-.c-n8n .carta-logo svg{width:30px}
-.fudo-marca{font-family:var(--texto);font-weight:800;font-size:15px;letter-spacing:-.02em;color:#F5F2ED}
-.carta-paso{margin:0 0 3px;font-family:var(--display);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--oro)}
-.carta-h h3{font-size:17px;font-weight:800;margin:0 0 4px}
-.carta-h p:last-child{margin:0;font-size:13.5px;line-height:1.45;color:var(--gris)}
-
-.nucleo-pista{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;color:var(--gris-2)}
-.nucleo-pista svg{width:14px;height:14px;fill:#B8703F}
-.nucleo-pista .t-toque{display:none}
-@media (hover:none){.nucleo-pista .t-hover{display:none}.nucleo-pista .t-toque{display:inline}}
-
-@media (max-width:900px){
-  .nucleo-escena{height:auto;display:flex;flex-direction:column;align-items:center;gap:8px}
-  .nucleo-lineas{display:none}
-  .nucleo-centro{position:relative;left:auto;top:auto;margin:0;width:300px;height:300px}
-  .orbita.o1{--d:320px}.orbita.o2{--d:440px}
-  .nucleo-cartas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;width:100%}
-  .carta-h{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;transform:translateY(24px) scale(.96)}
-}
-@media (prefers-reduced-motion:reduce){.carta-h{opacity:1;transform:none;pointer-events:auto}.nucleo-lineas .l-base{stroke-dashoffset:0}.nucleo-lineas .l-flujo{display:none}.orbita{animation:none}}
 /* Credenciales de Meta (barra y cierre) */
 .barra .envoltura{flex-wrap:nowrap}
 .meta-sello{margin-right:auto;margin-left:clamp(8px,2vw,24px);display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(208,138,85,.45);border-radius:999px;font-size:13px;font-weight:700;color:var(--tinta);white-space:nowrap;background:rgba(208,138,85,.08)}
@@ -974,6 +881,223 @@ footer .envoltura{align-items:center}
 .v-c .tl-ig span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .v-c .tl-ig:hover{border-color:var(--oro);color:var(--oro)}
 @media (max-width:420px){.v-a .tl-logo{width:88px}.v-c .tl-logo{width:78px}}
+
+.fudo-marca{font-family:var(--texto);letter-spacing:-.02em}
+/* Pruébalo: impresora de boletas. Adaptada de "Receipt Printer" de Emirhan Albayrak (21st.dev), licencia MIT. */
+.prueba-boleta{background:#F5F2ED;color:#0F3B47;overflow-x:clip;padding-block:clamp(56px,7vw,96px)}
+.pb-cab{max-width:640px;margin-bottom:clamp(28px,4vw,48px)}
+.prueba-boleta .eyebrow{color:#9A5A2E}
+.prueba-boleta h2{margin:10px 0 12px;color:#0F3B47}
+.pb-guia{margin:0;font-size:17px;color:#4A5D62}
+.pb-escena{display:grid;grid-template-columns:340px minmax(0,380px);justify-content:center;gap:clamp(40px,9vw,120px);align-items:start}
+.pb-izq{position:relative;width:100%;max-width:340px;height:600px;margin-inline:auto;user-select:none;-webkit-user-select:none}
+.pb-maq{position:relative;z-index:1;border-radius:30px;padding:16px 16px 36px;color:#F5F2ED;background:linear-gradient(180deg,#2A6C7E,#154A58 46%,#0C303A);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),inset 0 -3px 6px rgba(0,0,0,.4),0 30px 44px -24px rgba(8,40,50,.8)}
+[data-fase=imprimiendo] .pb-maq{animation:pb-motor .22s linear infinite}
+@keyframes pb-motor{25%{transform:translateY(.7px)}75%{transform:translateY(.5px)}}
+.pb-pant{display:flex;align-items:center;justify-content:space-between;height:74px;padding:0 16px;border-radius:18px;background:#06191E;box-shadow:inset 0 2px 7px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.16)}
+.pb-pant small{display:block;font-size:12.5px;color:#A9BFC3}
+.pb-pant b{display:block;font-size:27px;line-height:32px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#F2C9A6}
+.pb-pant p{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;color:#A9BFC3}
+.pb-pant i{width:8px;height:8px;border-radius:50%;background:#53e08d;box-shadow:0 0 8px #53e08d}
+[data-fase=imprimiendo] .pb-pant i{background:#ffc14d;box-shadow:0 0 8px #ffc14d}
+.pb-op{display:flex;gap:6px;margin-top:12px}
+.pb-op button{flex:1;height:44px;border:0;border-radius:12px;font:700 13.5px/1 var(--texto);color:#fff;background:#2F7284;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2.5px 0 #082830;transition:transform .1s,background .1s,opacity .15s}
+.pb-op button[aria-checked=true]{transform:translateY(1.5px);color:#F2C9A6;background:#0A2E38;box-shadow:inset 0 2px 4px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.14)}
+.pb-accion{display:block;width:100%;height:50px;margin-top:12px;border:0;border-radius:15px;font:800 15.5px/1 var(--texto);color:#0A2830;background:linear-gradient(180deg,#E7A673,#C97F49);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #082830,0 10px 16px -6px rgba(0,0,0,.5);transition:transform .1s,box-shadow .1s}
+.pb-accion:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 0 #082830}
+.pb-accion[aria-disabled=true]{opacity:.75;cursor:default}
+.pb-maq button:focus-visible,.pb-chat button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pb-ranura{position:absolute;inset:auto 24px 13px;height:11px;border-radius:99px;background:#031014;box-shadow:inset 0 2px 4px #000,0 1px 0 rgba(255,255,255,.22)}
+.pb-ranura i{display:none;position:absolute;inset:5px 15px auto;height:8px;background:#E9E3D4;--d:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/9px 100%;-webkit-mask:var(--d);mask:var(--d)}
+[data-fase=cortada] .pb-ranura i{display:block}
+.pb-salida{position:relative;z-index:2;margin-top:-19px;padding-inline:39px;clip-path:inset(0 -2000px -2000px -2000px);pointer-events:none}
+.pb-papel{transform:translateY(-101%);transform-origin:50% 0;will-change:transform;pointer-events:auto}
+[data-fase=cortada] .pb-salida{clip-path:none}[data-fase=cortada] .pb-papel{pointer-events:none}
+@media (hover:hover) and (pointer:fine){[data-fase=impresa] .pb-papel{cursor:grab}[data-fase=impresa] .pb-papel:active{cursor:grabbing}}
+.pb-sombra{position:relative;filter:drop-shadow(0 1px 1px rgba(40,30,10,.2)) drop-shadow(0 16px 16px rgba(40,30,10,.2))}
+.pb-sombra::before{content:"";position:absolute;inset:-48px 0 auto;height:49px;background:#f3eee2}
+[data-fase=cortada] .pb-sombra::before{display:none}
+.pb-hoja{--ab:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg);--ar:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg);padding:28px 20px 30px;font:500 12px/19px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#2a2926;background:linear-gradient(180deg,#f3eee2,#fffdf8 40%,#fbf7ee);-webkit-mask:var(--ab) 50%/9px 100%;mask:var(--ab) 50%/9px 100%}
+[data-fase=cortada] .pb-hoja{-webkit-mask:var(--ar) top/9px 51% repeat-x,var(--ab) bottom/9px 51% repeat-x;mask:var(--ar) top/9px 51% repeat-x,var(--ab) bottom/9px 51% repeat-x}
+.pb-hoja p{margin:0;display:flex;justify-content:space-between;gap:12px}
+.pb-hoja .c{display:block;text-align:center}
+.pb-hoja .n{font:800 18px/24px var(--texto)}
+.pb-hoja .t{margin-top:4px;font-size:17px;line-height:24px;font-weight:700}
+.pb-hoja hr{margin:11px 0;border:0;border-top:1px dashed rgba(42,41,38,.4)}
+.pb-hoja svg{display:block;width:100%;height:32px;margin:14px 0 8px}
+.pb-tel{width:100%;max-width:380px;margin-inline:auto;border:10px solid #0F3B47;border-radius:34px;overflow:hidden;background:var(--wa-fondo);box-shadow:0 30px 60px -20px rgba(8,40,50,.55)}
+.pb-chat{height:500px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:16px 12px;color:var(--wa-texto);font-size:14.5px;line-height:1.42;scrollbar-width:thin;scrollbar-color:#2a3942 transparent}
+.pb-vacio{margin:auto;max-width:22ch;text-align:center;color:var(--wa-meta)}
+.pb-m{max-width:88%;padding:8px 12px;border-radius:12px 12px 12px 3px;background:var(--wa-entrante);align-self:flex-start;white-space:pre-line;animation:pb-entra .28s ease both}
+.pb-m.yo{align-self:flex-end;background:var(--wa-saliente);border-radius:12px 12px 3px 12px}
+.pb-m b{color:#fff}
+.pb-foto{width:150px;height:128px;overflow:hidden;border-radius:8px;background:#cfc8ba;margin-bottom:6px;white-space:normal}
+.pb-foto .pb-hoja{width:262px;transform:scale(.5) rotate(-2deg);transform-origin:10px 0;-webkit-mask:none;mask:none}
+.pb-puntos{display:flex;gap:4px;padding:13px 14px}
+.pb-puntos i{width:6px;height:6px;border-radius:50%;background:var(--wa-meta);animation:pb-pt 1s ease-in-out infinite}
+.pb-puntos i+i{animation-delay:.15s}.pb-puntos i+i+i{animation-delay:.3s}
+@keyframes pb-pt{50%{opacity:.3;transform:translateY(-3px)}}
+@keyframes pb-entra{from{opacity:0;transform:translateY(8px)}}
+.pb-bot{display:flex;flex-direction:column;gap:4px;width:72%;animation:pb-entra .28s ease both}
+.pb-bot button{min-height:44px;border:0;border-radius:10px;background:var(--wa-entrante);color:var(--wa-boton);font:700 14.5px/1 var(--texto);cursor:pointer}
+.pb-bot button:hover{background:#2a3942}
+.pb-aviso{margin:28px 0 0;text-align:center;font-size:13px;color:#4A5D62}
+@media (max-width:860px){
+  /* En celular el chat toma el lugar del papel cuando la boleta se corta: no hay que bajar a buscarlo */
+  .pb-escena{display:block;position:relative;height:680px}
+  .pb-izq{height:auto}
+  .pb-tel{position:absolute;inset:260px 0 auto;visibility:hidden;opacity:0;transform:translateY(24px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.9,.2,1),visibility 0s .45s}
+  .pb-escena.chat .pb-tel{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+  .pb-chat{height:340px}
+  .pb-foto{height:76px}
+}
+@media (prefers-reduced-motion:reduce){[data-fase=imprimiendo] .pb-maq,.pb-m,.pb-bot,.pb-puntos i{animation:none}.pb-tel{transition:none}}
+
+/* Qué hace: carrusel en anillo 3D. Idea de "Orbit Carousel" (algorizetech, 21st.dev, MIT); implementación propia. */
+.ronda{position:relative;overflow-x:clip;padding-block:clamp(56px,7vw,92px);background:radial-gradient(48% 46% at 50% 56%,rgba(208,138,85,.16),transparent),var(--negro);text-align:center}
+.ronda .cabeza{max-width:760px;margin:0 auto}
+.ronda .cabeza h2{margin:10px auto 0}
+.ronda-escena{--w:300px;--h:412px;--r:286px;height:calc(var(--h) + 70px);margin-top:26px;display:grid;place-items:center;perspective:1300px;perspective-origin:50% 34%;touch-action:pan-y}
+.ronda-anillo{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:translateZ(calc(var(--r) * -1)) rotateY(var(--giro,0deg));transition:transform .95s cubic-bezier(.3,.85,.25,1)}
+.carta{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(calc(var(--i) * 60deg)) translateZ(var(--r));cursor:pointer;text-align:left}
+.carta.activa{cursor:default}
+.cara{position:absolute;inset:0;border-radius:26px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:filter .8s ease,box-shadow .8s ease;filter:brightness(.68)}
+.carta.activa .cara{filter:none;box-shadow:0 34px 60px -20px rgba(0,0,0,.65)}
+.dorso{transform:rotateY(180deg);display:grid;place-items:center;background:repeating-linear-gradient(45deg,#0F3B47 0 14px,#113F4C 14px 28px);border:1px solid #1E5362}
+.dorso svg{width:84px;opacity:.55}
+.frente>div{height:100%;display:flex;flex-direction:column}
+.ronda-pie{min-height:78px;margin-top:4px}
+.ronda-pie h3{margin:0 0 4px;font-size:clamp(21px,2.4vw,26px);font-weight:800}
+.ronda-pie p{margin:0;color:var(--gris);font-size:16px}
+.ronda-ctl{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0 18px}
+.ronda-ctl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--linea);background:transparent;color:var(--tinta);cursor:pointer;display:grid;place-items:center;transition:border-color .2s,color .2s}
+.ronda-ctl button:hover{border-color:var(--oro);color:var(--oro)}
+.ronda-ctl svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.puntos{display:flex;gap:7px}.puntos i{width:7px;height:7px;border-radius:9px;background:var(--linea);transition:width .3s,background .3s}.puntos i.on{width:22px;background:var(--oro)}
+.ondas{display:flex;align-items:center;gap:3px}.ondas i{width:3px;border-radius:3px;background:currentColor}
+.mini-bol{display:block;width:170px;padding:12px 12px 14px;background:#fffdf8;color:#2a2926;font:600 10.5px/17px ui-monospace,Menlo,Consolas,monospace;box-shadow:0 8px 18px rgba(40,30,10,.18);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/8px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/8px 100%}
+.mini-bol b{display:block;text-align:center;font:800 12px/18px var(--texto);color:#2a2926}
+.mini-bol i{display:block;margin:6px 0;border-top:1px dashed #b9b3a4}
+.mini-bol span{display:flex;justify-content:space-between}.mini-bol em{font-style:normal}.mini-bol .t{font-weight:800;font-size:12px}
+/* Tarjetas: cada una es un chat (diseño elegido por Francisco) */
+.f-a{background:radial-gradient(120% 60% at 100% 0,#12323b,transparent),#0b141a;border:1px solid #27515d;border-radius:26px;color:var(--wa-texto)}
+.f-a header{display:flex;align-items:center;gap:10px;padding:16px 18px;background:#1f2c33;font-weight:800;font-size:15px;line-height:1.15}
+.f-a header svg{width:34px;height:34px;padding:5px;border-radius:50%;background:#0F3B47}
+.f-a header small{display:block;font-size:12px;font-weight:600;color:#8bd1a5}
+.hilo{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:16px;font-size:16.5px;line-height:1.42}
+.hilo p{margin:0;padding:10px 13px;border-radius:14px;max-width:92%}
+.hilo .yo{align-self:flex-end;background:var(--wa-saliente);border-bottom-right-radius:4px}.hilo .ella{align-self:flex-start;background:var(--wa-entrante);border-bottom-left-radius:4px}.hilo b{color:#fff}.hilo .mini-bol b{color:#2a2926}
+.hilo .audio{display:flex;align-items:center;gap:10px;color:#bfe6da}.hilo .audio small{font-size:12px}
+.play{width:0;height:0;border:8px solid transparent;border-left:13px solid #fff;border-right:0}
+.hilo .foto{padding:6px 6px 9px;font-size:14px}.hilo .foto .mini-bol{margin-bottom:7px}
+.hilo .dia{align-self:center;margin-bottom:auto;padding:4px 13px;border-radius:9px;background:#1f2c33;font-size:12.5px;font-weight:700;color:#a9bbc1}
+.hilo:has(.foto) .dia{display:none}
+.escribir{flex:none;display:flex;align-items:center;gap:9px;padding:0 12px 14px;font-size:14.5px;color:#93a6ad}.escribir span{flex:1;padding:9px 15px;border-radius:99px;background:#1f2c33}.escribir i{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:#D08A55;color:#08242B}.escribir svg{width:19px}
+.f-a .escribir svg,.orb-n:not(.orb-h) svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Con qué funciona: adaptado de "AI Orchestration Orbit", (c) Chun Keat Lim, licencia MIT (21st.dev). */
+.orquesta{padding-block:clamp(56px,7vw,92px);background:radial-gradient(44% 60% at 68% 48%,rgba(208,138,85,.13),transparent),var(--negro);border-top:1px solid var(--linea);overflow-x:clip}
+.orquesta .envoltura{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:20px 56px;align-items:center}
+.orb-info h2{margin:10px 0 30px}
+.orb-ficha{min-height:168px;padding:22px 24px;border-radius:20px;border:1px solid var(--linea);background:#0D3440}
+.orb-ficha .rot{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--oro)}
+.orb-ficha h3{margin:0 0 6px;font-size:23px;font-weight:800}.orb-ficha .tx{margin:0;color:var(--gris);font-size:16px;line-height:1.5}
+.orb{position:relative;width:100%;max-width:640px;aspect-ratio:1;margin-inline:auto}
+.orb-l{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.anillos{fill:none;stroke:#28606F;stroke-width:1.4}
+.rayos path{fill:none;stroke:#3C7383;stroke-width:1.4;stroke-dasharray:9 7;transition:stroke .25s,stroke-width .25s}
+.rayos path.on{stroke:var(--oro);stroke-width:3.4;stroke-dasharray:none}
+.gira{fill:#F2C9A6;filter:drop-shadow(0 0 6px #D08A55);transform-origin:465px 465px;animation:orb-g 64s linear infinite}.gira.rev{animation-duration:48s;animation-direction:reverse}
+@keyframes orb-g{to{transform:rotate(360deg)}}
+.orb.quieta .gira,.orb.quieta .orb-c svg{animation-play-state:paused}
+.orb-c,.orb-n{position:absolute;display:grid;place-items:center;aspect-ratio:1;margin:0;padding:0;border:0;border-radius:50%;transform:translate(-50%,-50%);cursor:pointer;transition:transform .22s,box-shadow .22s,background .22s,color .22s,opacity .22s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.orb-c{left:50%;top:50%;width:20.5%;background:radial-gradient(circle at 50% 54%,#D08A55,#8b5128 74%);box-shadow:0 0 60px rgba(208,138,85,.4)}
+.orb-c svg{width:66%;animation:orb-r 7s ease-in-out infinite}@keyframes orb-r{50%{transform:scale(.94)}}
+.orb-n{width:8.4%;background:#12404C;color:#F2C9A6;box-shadow:inset 0 0 0 1px #2C6676,0 8px 18px rgba(0,0,0,.3)}
+.orb-h{width:12%;background:#F5F2ED;color:#0F3B47;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.orb-n>span{display:grid;justify-content:center;place-items:center;width:54%;pointer-events:none}.orb-n svg{display:block;width:100%;height:auto}
+.orb-h .fudo-marca{color:#0F3B47;font-weight:900;font-size:clamp(12px,1.6vw,20px)}
+.orb-n.on,.orb-n:focus-visible{z-index:2;transform:translate(-50%,-50%) scale(1.12);box-shadow:0 0 0 3px var(--oro),0 10px 30px rgba(208,138,85,.4)}
+.orb.elige .orb-n:not(.on):not(.par){opacity:.45}
+.orb-n:focus-visible,.orb-c:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.orquesta .capa-meta{grid-column:1/-1;justify-self:center;margin-top:20px}
+@media (max-width:860px){
+  .ronda-escena{--w:262px;--h:408px;--r:242px;perspective:1000px}
+  .orquesta .envoltura{grid-template-columns:minmax(0,1fr);gap:28px}
+  .orb-info{display:contents}.orb-info .eyebrow{order:1;margin-bottom:-22px}.orb-info h2{order:2;margin:0}.orb{order:3}.orb-ficha{order:4;min-height:146px}.orquesta .capa-meta{order:5;margin-top:0}
+  .hilo{font-size:15px;padding:14px;gap:8px}.hilo p{padding:9px 12px}
+  .orb-n{width:11.6%}.orb-h{width:14.4%}.orb-c{width:21%}
+}
+@media (prefers-reduced-motion:reduce){.ronda-anillo,.cara{transition:none}.gira,.orb-c svg{animation:none}}
+
+/* Onda al tocar: idea de "Material Design 3 Ripple" (Hossain Jahed, 21st.dev); implementación propia. */
+[data-onda]{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.gota{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,currentColor 65%,transparent);opacity:.17;transform:translate(-50%,-50%) scale(.12);animation:gota .55s cubic-bezier(.2,0,0,1) forwards;transition:opacity .4s}
+.gota.fuera{opacity:0}
+@keyframes gota{to{transform:translate(-50%,-50%) scale(1)}}
+/* Seguridad y datos: una tarjeta, tres opciones, y etiquetas que pasan al pie */
+.segura{padding-block:clamp(56px,7vw,92px) 0;border-top:1px solid var(--linea);background:radial-gradient(44% 70% at 72% 40%,rgba(94,151,165,.16),transparent),var(--negro);overflow-x:clip}
+.segura .envoltura{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:32px clamp(40px,8vw,120px);align-items:center;max-width:1040px}
+.seg-txt h2{margin:12px 0 22px}
+.seg-pol{display:inline-flex;align-items:center;gap:8px;padding:8px 0;font-size:16px;font-weight:700;color:#F2C9A6;text-underline-offset:4px}.seg-pol svg{width:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.llave{--ac:#8FA5AA;padding:24px;border-radius:30px;border:1px solid var(--linea);background:linear-gradient(170deg,#10414E,#0C303B);transition:border-color .35s}
+.llave svg:not(.i-base){fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ll-cab{display:flex;justify-content:space-between;align-items:center;gap:14px}.ll-cab b{font-size:18px;font-weight:800}
+.candado{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(245,242,237,.07);color:var(--ac);transition:color .3s}
+.candado svg{width:22px}.candado .arco{transition:transform .35s cubic-bezier(.3,1.5,.5,1);transform-origin:16px 11px}
+.ll-ico{position:relative;height:176px;color:var(--ac)}.ll-ico svg{position:absolute;inset:0;margin:auto;width:104px;height:104px;stroke-width:1.1;opacity:0;transform:scale(.7);transition:opacity .25s,transform .45s cubic-bezier(.3,1.4,.5,1)}
+.llave:not([data-tipo]) .i-base,.llave[data-tipo=si] .i-si,.llave[data-tipo=medio] .i-medio,.llave[data-tipo=no] .i-no{opacity:1;transform:none}
+.ll-pie{text-align:center;min-height:62px}.ll-pie b{display:block;margin-bottom:3px;font-size:23px;font-weight:800;color:var(--tinta);transition:color .3s}.ll-pie .det{font-size:16px;color:var(--gris)}
+.llave[data-tipo]{border-color:var(--ac)}.llave[data-tipo] .est{color:var(--ac)}
+.llave[data-tipo=si]{--ac:#6FD3A0}.llave[data-tipo=medio]{--ac:#E9B183}.llave[data-tipo=no]{--ac:#F19A88}
+.llave[data-tipo=si] .arco,.llave[data-tipo=medio] .arco{transform:rotate(28deg)}
+.llave[data-tipo=no] .candado{animation:niega .4s}@keyframes niega{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.ll-op{position:relative;z-index:1;display:grid;grid-template-columns:.8fr .8fr 1.15fr;gap:4px;margin-top:22px;padding:5px;border-radius:99px;background:rgba(7,31,38,.6)}
+.ll-op button{min-height:46px;padding:0 6px;border:0;border-radius:99px;background:transparent;color:var(--gris);font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background .25s,color .25s;touch-action:manipulation}
+.ll-op button:hover{color:var(--tinta)}.ll-op button[aria-pressed=true]{background:#F5F2ED;color:#0F3B47}.ll-op button:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.pasa{position:relative;margin-top:clamp(48px,6vw,76px);border-top:1px solid var(--linea);background:#071F26;overflow:hidden}
+.pasa-riel{display:flex;width:max-content;padding-block:20px;animation:pasa 46s linear infinite}@keyframes pasa{to{transform:translateX(-50%)}}
+.pasa ul{list-style:none;display:flex;gap:12px;margin:0;padding:0 12px 0 0}
+.pasa li{display:flex;align-items:center;gap:9px;padding:10px 18px 10px 14px;border-radius:99px;border:1px solid #28606F;background:#0D3440;font-size:16px;font-weight:700;white-space:nowrap;color:var(--tinta)}
+.pasa li svg{width:18px;fill:none;stroke:var(--oro);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pasa.quieta .pasa-riel{animation-play-state:paused}@media (hover:hover){.pasa:hover .pasa-riel{animation-play-state:paused}}
+.pasa-pausa{position:absolute;right:0;top:0;bottom:0;width:76px;display:grid;place-items:center;border:0;background:linear-gradient(90deg,transparent,#071F26 42%);color:var(--gris);cursor:pointer}.pasa-pausa:hover{color:var(--tinta)}.pasa-pausa:focus-visible{outline:3px solid var(--oro);outline-offset:-4px}
+.pasa-pausa svg{width:22px;margin-left:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.pasa-pausa .p2,.quieta .p1{display:none}.quieta .p2{display:block}
+/* Agendar: idea de "Lets Work Section" (Jatin Yadav, 21st.dev); implementación propia. */
+.reunion{padding-block:clamp(84px,11vw,150px);border-top:1px solid var(--linea);background:#071F26;text-align:center;overflow-x:clip}
+.reunion .envoltura{display:flex;flex-direction:column;align-items:center}
+.reu-disp{display:flex;align-items:center;gap:10px;margin:0 0 34px;font-size:16px;font-weight:700;color:var(--gris)}.reu-disp i{width:9px;height:9px;border-radius:50%;background:#45c486;animation:late 2.2s infinite}@keyframes late{0%{box-shadow:0 0 0 0 rgba(69,196,134,.55)}70%,100%{box-shadow:0 0 0 11px rgba(69,196,134,0)}}
+.reu-boton{display:flex;flex-direction:column;align-items:center;gap:34px;color:var(--tinta);text-decoration:none;border-radius:30px}
+.reu-boton:focus-visible{outline:3px solid var(--oro);outline-offset:14px}
+.reu-tit{display:block;font-size:clamp(42px,8.4vw,112px);font-weight:800;line-height:1.02;letter-spacing:-.04em}
+.reu-tit span{display:block;transition:transform .55s cubic-bezier(.2,.8,.2,1),color .4s}.reu-tit span+span{color:#5F7D84}
+.reu-flecha{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;border:1px solid #3C7383;color:var(--tinta);transition:background .35s,color .35s,border-color .35s,transform .45s cubic-bezier(.3,1.4,.5,1)}
+.reu-flecha svg{width:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
+@media (hover:hover){.reu-boton:hover .reu-tit span:first-child{transform:translateX(-2.2%)}.reu-boton:hover .reu-tit span+span{transform:translateX(2.2%);color:var(--oro)}.reu-boton:hover .reu-flecha{background:var(--oro);border-color:var(--oro);color:#08242B;transform:scale(1.1)}.reu-boton:hover .reu-flecha svg{transform:rotate(45deg)}}
+.reunion.abierta .reu-flecha{display:none}.reunion.abierta .reu-tit{font-size:clamp(36px,5.4vw,68px)}.reunion.abierta .reu-tit span+span{color:var(--oro)}
+.reu-tx{text-wrap:balance;margin:34px 0 6px;font-size:18px;color:var(--gris)}.reu-num{margin:0;color:var(--gris);font-size:16px}.reu-num b{color:var(--tinta)}
+.reu-form{width:100%;max-width:720px;margin-top:34px;animation:sube .5s cubic-bezier(.2,.8,.2,1)}@keyframes sube{from{opacity:0;transform:translateY(16px)}}
+.reu-form[hidden]{display:none}.reu-form fieldset{margin:0 0 24px;padding:0;border:0;min-width:0}.reu-form legend{width:100%;padding:0;margin-bottom:12px;font-size:17px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.chips label{cursor:pointer}.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span[data-onda]{display:block;padding:12px 18px;border-radius:99px;border:1px solid #3C7383;font-size:16px;font-weight:700;transition:background .2s,color .2s,border-color .2s}
+.chips small{font-size:14px;font-weight:600;color:var(--gris)}.chips label:hover span[data-onda]{border-color:var(--oro)}.chips input:checked+span{background:#F5F2ED;border-color:#F5F2ED;color:#0F3B47}.chips input:checked+span small{color:#4A5D62}.chips input:focus-visible+span{outline:3px solid var(--oro);outline-offset:3px}
+.reu-form .btn{margin-top:4px;border-radius:99px;border:1px solid var(--oro);font:inherit;font-weight:800;cursor:pointer}.reu-form .btn:disabled{background:transparent;border-color:var(--linea);color:var(--gris);cursor:default}
+.reu-nota{margin:12px 0 0;font-size:14.5px;color:var(--gris)}
+/* Pie: idea de "Stacked Circular Footer" (Spectrum UI, 21st.dev); implementación propia. */
+.pie{background:var(--negro)}
+.pie .envoltura{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding-block:58px 40px;font-size:16px;color:var(--gris)}
+.pie a{color:var(--tinta)}
+.pie-logo{width:176px;height:176px;border-radius:50%;background:#0D3440;box-shadow:inset 0 0 0 1px var(--linea);overflow:hidden}
+.pie-logo .vidrio{width:176px;height:176px;max-width:none;margin:0;background:transparent}
+.pie nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 30px}.pie nav a{padding:8px 0;font-size:17px;font-weight:700}.pie nav a:hover,.pie-fin a:hover{color:var(--oro)}
+.redes{display:flex;gap:16px}.redes a{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid #3C7383;transition:border-color .2s,color .2s}.redes a:hover{border-color:var(--oro);color:var(--oro)}.redes svg{width:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pie-form{display:flex;gap:10px;width:100%;max-width:470px}.pie-form input{flex:1;min-width:0;height:52px;padding:0 22px;border-radius:99px;border:1px solid #3C7383;background:transparent;color:var(--tinta);font:inherit;font-size:16px}.pie-form input::placeholder{color:var(--gris)}.pie-form input:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.pie-form button{height:52px;padding:0 24px;border:0;border-radius:99px;background:#F5F2ED;color:#0F3B47;font:inherit;font-weight:800;cursor:pointer}
+.pie-fin{margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 24px;font-size:14.5px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:860px){.segura .envoltura{grid-template-columns:minmax(0,1fr)}.seg-txt{text-align:center}.seg-txt h2{margin-inline:auto}.llave{width:100%;max-width:440px;margin-inline:auto;padding:20px}.ll-ico{height:150px}.pasa-pausa{width:60px}}
+@media (max-width:620px){.pie .envoltura{padding-bottom:40px}.reu-flecha{width:76px;height:76px}.reu-form .btn{width:100%}.pie-form button{padding:0 18px}}
+@media (prefers-reduced-motion:reduce){.gota,.reu-disp i,.reu-form,.llave[data-tipo=no] .candado,.pasa-riel{animation:none}.gota,.pasa-pausa,.pasa ul+ul{display:none}.pasa-riel{width:auto}.pasa ul{flex-wrap:wrap;justify-content:center;padding:0 16px}.llave *,.reu-boton *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -1027,8 +1151,8 @@ footer .envoltura{align-items:center}
 
       <div class="demo" aria-label="Conversación de ejemplo con el asistente">
         <div class="escenas" role="tablist">
-          <button role="tab" id="tab-compra" aria-selected="true" data-escena="compra">Anotar compra</button>
-          <button role="tab" id="tab-ventas" aria-selected="false" data-escena="ventas">Ventas</button>
+          <button role="tab" id="tab-ventas" aria-selected="true" data-escena="ventas">Ventas</button>
+          <button role="tab" id="tab-compra" aria-selected="false" data-escena="compra">Anotar compra</button>
           <button role="tab" id="tab-caja" aria-selected="false" data-escena="caja">Cierre de caja</button>
           <button role="tab" id="tab-est" aria-selected="false" data-escena="estadisticas">Estadísticas</button>
         </div>
@@ -1047,51 +1171,76 @@ footer .envoltura{align-items:center}
     </div>
   </section>
 
-  <section id="capacidades" class="deal">
-   <div class="deal-pista">
-    <div class="deal-escena">
-    <div class="deal-luz" aria-hidden="true"></div>
+  
+
+  <section id="capacidades" class="ronda" aria-labelledby="ronda-tit">
     <div class="envoltura">
-      <div class="cabeza">
-        <p class="eyebrow">Qué hace</p>
-        <h2>Lo que hoy anotas en un cuaderno o buscas en el sistema, en un mensaje</h2>
+      <div class="cabeza"><p class="eyebrow">Qué hace</p><h2 id="ronda-tit">Lo que hoy anotas en un cuaderno o buscas en el sistema, en un mensaje</h2></div>
+      <div class="ronda-escena" role="group" aria-roledescription="carrusel" aria-label="Qué hace Auxilia">
+        <div class="ronda-anillo">
+            <article class="carta" data-t="Por texto o audio" data-s="Sin instalar apps nuevas." style="--i:0">
+              <div class="cara frente">
+                <div class="f-a"><header><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#iso"/></svg><span>Auxilia<small>en línea</small></span></header><div class="hilo"><span class="dia">Hoy</span><p class="yo audio"><span class="play"></span><span class="ondas"><i style="height:8px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:26px"></i><i style="height:18px"></i><i style="height:30px"></i><i style="height:16px"></i><i style="height:24px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:28px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:9px"></i><i style="height:17px"></i><i style="height:12px"></i><i style="height:7px"></i></span><small>0:04</small></p><p class="ella">Anoto <b>Tomate 10 kg · $15.000</b> en Verduras y frutas. ¿Lo confirmo?</p></div><div class="escribir" aria-hidden="true"><span>Mensaje</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div></div>
+              </div>
+              <div class="cara dorso" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#iso"/></svg></div>
+            </article><article class="carta" data-t="Con una foto de la boleta" data-s="Lee los ítems, suma el total y lo clasifica." style="--i:1">
+              <div class="cara frente">
+                <div class="f-a"><header><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#iso"/></svg><span>Auxilia<small>en línea</small></span></header><div class="hilo"><span class="dia">Hoy</span><p class="yo foto"><span class="mini-bol"><b>Verdulería San José</b><i></i><span><em>Tomate</em><em>$15.000</em></span><span><em>Cebolla</em><em>$4.500</em></span><i></i><span class="t"><em>Total</em><em>$19.500</em></span></span>Compra de hoy</p><p class="ella">2 ítems, total <b>$19.500</b>. ¿La anoto?</p></div><div class="escribir" aria-hidden="true"><span>Mensaje</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div></div>
+              </div>
+              <div class="cara dorso" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#iso"/></svg></div>
+            </article><article class="carta" data-t="Pregúntale a tu negocio" data-s="Cuánto llevas vendido, cuando quieras saberlo." style="--i:2">
+              <div class="cara frente">
+                <div class="f-a"><header><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#iso"/></svg><span>Auxilia<small>en línea</small></span></header><div class="hilo"><span class="dia">Hoy</span><p class="yo">¿cuánto llevamos vendido este mes?</p><p class="ella">Llevas <b>$8.420.000</b> en 18 días, con un ticket promedio de <b>$14.300</b>.</p></div><div class="escribir" aria-hidden="true"><span>Mensaje</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div></div>
+              </div>
+              <div class="cara dorso" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#iso"/></svg></div>
+            </article><article class="carta" data-t="El cierre de caja" data-s="Separado por medio de pago, en un mensaje." style="--i:3">
+              <div class="cara frente">
+                <div class="f-a"><header><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#iso"/></svg><span>Auxilia<small>en línea</small></span></header><div class="hilo"><span class="dia">Hoy</span><p class="yo">¿cómo cerró la caja ayer?</p><p class="ella"><b>Cierre de ayer: $684.500</b><br>Efectivo $212.000<br>Débito $301.500<br>Crédito $118.000<br>Transferencia $53.000</p></div><div class="escribir" aria-hidden="true"><span>Mensaje</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div></div>
+              </div>
+              <div class="cara dorso" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#iso"/></svg></div>
+            </article><article class="carta" data-t="Qué se vende y qué no" data-s="Lo que más sale y lo que viene bajando." style="--i:4">
+              <div class="cara frente">
+                <div class="f-a"><header><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#iso"/></svg><span>Auxilia<small>en línea</small></span></header><div class="hilo"><span class="dia">Hoy</span><p class="yo">¿qué fue lo más vendido esta semana?</p><p class="ella">En cocina, la <b>hamburguesa</b>. En bar, el <b>schop</b>. ¿Te muestro los que vienen bajando?</p></div><div class="escribir" aria-hidden="true"><span>Mensaje</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div></div>
+              </div>
+              <div class="cara dorso" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#iso"/></svg></div>
+            </article><article class="carta" data-t="Compara cualquier período" data-s="Mes contra mes, con los días abiertos a la vista." style="--i:5">
+              <div class="cara frente">
+                <div class="f-a"><header><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#iso"/></svg><span>Auxilia<small>en línea</small></span></header><div class="hilo"><span class="dia">Hoy</span><p class="yo">compara septiembre con agosto</p><p class="ella">Septiembre vendió <b>6 % más</b> que agosto, con 2 jornadas menos.</p></div><div class="escribir" aria-hidden="true"><span>Mensaje</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div></div>
+              </div>
+              <div class="cara dorso" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#iso"/></svg></div>
+            </article>
+        </div>
       </div>
-      <div class="grilla">
-        <article class="capacidad">
-          <p class="pide">anota 10 kilos de tomate a 15 lucas</p>
-          <p class="resp">Anoto <b>Tomate 10 kg · $15.000</b> en Verduras y frutas. ¿Lo confirmo?</p>
-          <h3>Por texto o audio, sin apps nuevas</h3>
-        </article>
-        <article class="capacidad">
-          <p class="pide">te mando la foto de la boleta</p>
-          <p class="resp">Leí la boleta de <b>Verdulería San José</b>: 2 ítems, total <b>$19.500</b>. ¿La anoto?</p>
-          <h3>Gastos con una foto de la boleta</h3>
-        </article>
-        <article class="capacidad">
-          <p class="pide">¿cuánto llevamos vendido este mes?</p>
-          <p class="resp">Llevas <b>$8.420.000</b> en 18 días, con un ticket promedio de <b>$14.300</b>.</p>
-          <h3>Pregúntale a tu negocio</h3>
-        </article>
-        <article class="capacidad">
-          <p class="pide">¿cómo cerró la caja ayer?</p>
-          <p class="resp"><b>Cierre de ayer:</b> $684.500, separado por efectivo, débito, crédito y transferencia.</p>
-          <h3>El cierre de caja en un mensaje</h3>
-        </article>
-        <article class="capacidad">
-          <p class="pide">¿qué fue lo más vendido esta semana?</p>
-          <p class="resp">En cocina, la <b>hamburguesa</b>. En bar, el <b>schop</b>. ¿Te muestro los que vienen bajando?</p>
-          <h3>Qué se vende y qué no</h3>
-        </article>
-        <article class="capacidad">
-          <p class="pide">compara septiembre con agosto</p>
-          <p class="resp">Septiembre vendió <b>6 % más</b> que agosto, con 2 jornadas menos.</p>
-          <h3>Compara cualquier período</h3>
-        </article>
+      <div class="ronda-pie"><h3></h3><p></p></div>
+      <div class="ronda-ctl"><button type="button" data-d="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span class="puntos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><button type="button" data-d="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <p class="aviso">Ejemplos con cifras ilustrativas.</p>
+    </div>
+  </section>
+
+  <section class="prueba-boleta" id="boleta" aria-labelledby="pb-tit">
+    <div class="envoltura">
+      <div class="pb-cab">
+        <p class="eyebrow">Pruébalo</p>
+        <h2 id="pb-tit">Antes, con boletas en el bolsillo. Ahora, en un mensaje.</h2>
+        <p class="pb-guia">Elige una compra, corta la boleta y mira qué hace Auxilia.</p>
       </div>
-      <p class="aviso aviso-cap">Ejemplos con cifras ilustrativas.</p>
+      <div class="pb-escena" data-fase="lista">
+        <div class="pb-izq">
+          <div class="pb-maq">
+            <div class="pb-pant"><div><small>Total</small><b class="pb-total">$0</b></div><p role="status"><span class="pb-estado">Lista</span><i aria-hidden="true"></i></p></div>
+            <div class="pb-op" role="radiogroup" aria-label="Tipo de compra"></div>
+            <button class="pb-accion" type="button">Imprimir boleta</button>
+            <span class="pb-ranura" aria-hidden="true"><i></i></span>
+          </div>
+          <div class="pb-salida"><div class="pb-papel" role="group"><div class="pb-sombra"><div class="pb-hoja"></div></div></div></div>
+        </div>
+        <div class="pb-tel">
+          <div class="wa-cab"><span class="avatar" aria-hidden="true"><svg viewBox="0 0 120 120" width="26" height="26"><use href="#iso"/></svg></span><div><b>Auxilia</b><small>en línea</small></div></div>
+          <div class="pb-chat" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="pb-aviso">Boletas y cifras de ejemplo.</p>
     </div>
-    </div>
-   </div>
   </section>
 
   <section class="caso" id="caso" aria-label="Caso real: Terraza Abril">
@@ -1118,57 +1267,83 @@ footer .envoltura{align-items:center}
           <div class="tarjeta-local"><img class="tl-logo" src="data:image/webp;base64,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" alt="Terraza Abril"><div class="tl-txt"><b>Restobar de parrilla y sushi</b><span>Alhué, Región Metropolitana</span></div><a class="tl-ig" href="https://www.instagram.com/terrazabril/" target="_blank" rel="noopener" aria-label="Instagram de Terraza Abril, @terrazabril"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>@terrazabril</span></a></div>
         </aside>
       </div>
-<div class="papel">
-        <span class="papel-sello" aria-hidden="true">Terraza Abril</span>
-        <p class="eyebrow">Lo que cambió en el local</p>
-        <h3 class="papel-tit">Antes, con boletas en el bolsillo. Ahora, en un mensaje.</h3>
-      <div class="aa-tabla" role="table" aria-label="Antes y con Auxilia">
-        <div class="aa-fila cab" role="row"><span>Antes</span><span></span><span>Con Auxilia</span></div>
-        <div class="aa-fila"><span class="aa-a">Gastos en boletas sueltas, sin registrar en ningún sistema</span><span class="aa-f" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="aa-n">Una foto de la boleta y la compra queda anotada y clasificada</span></div>
-        <div class="aa-fila"><span class="aa-a">Para ver las ventas había que abrir el computador del local</span><span class="aa-f" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="aa-n">Ventas, productos y cierre de caja en un mensaje</span></div>
-        <div class="aa-fila"><span class="aa-a">Cómo iba el mes se sabía recién a fin de mes</span><span class="aa-f" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="aa-n">Cuánto lleva vendido y gastado en el mes, cuando lo pregunte</span></div>
-      </div>
-      </div>
     </div>
   </section>
 
-  <section class="nucleo" id="herramientas" aria-labelledby="nucleo-ey">
+  
+
+  <section class="orquesta" id="herramientas" aria-labelledby="orq-tit">
     <div class="envoltura">
-      <p class="eyebrow" id="nucleo-ey">Con qué funciona Auxilia</p>
-      <div class="nucleo-escena" id="nucleo">
-        <svg class="nucleo-lineas" aria-hidden="true"></svg>
-        <div class="nucleo-centro">
-          <div class="orbita o1" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="orbita o2" aria-hidden="true"><i></i><i></i></div>
-          <button class="nucleo-core" type="button" aria-expanded="false" aria-controls="nucleo-cartas" aria-label="Ver cómo funciona Auxilia">
-            <span class="iso" aria-hidden="true"><span class="placa p1"></span><span class="placa p2"></span><span class="placa p3"><i></i><i></i><i></i><i></i></span></span>
-          </button>
-        </div>
-        <ol class="nucleo-cartas" id="nucleo-cartas">
-          <li class="carta-h c-wa" style="--n:0"><span class="carta-logo"><svg viewBox="0 0 360 362" aria-hidden="true"><path fill="#25D366" fill-rule="evenodd" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Zm-126.79 275.788h-.06c-26.73-.008-52.952-7.194-75.831-20.765l-5.44-3.231-56.391 14.791 15.05-54.981-3.542-5.638c-14.912-23.721-22.793-51.139-22.776-79.286.035-82.14 66.867-148.973 149.051-148.973 39.793.017 77.198 15.53 105.328 43.695 28.131 28.157 43.61 65.596 43.593 105.398-.035 82.149-66.867 148.982-148.982 148.982v.008Zm81.719-111.577c-4.478-2.243-26.497-13.073-30.606-14.568-4.108-1.496-7.09-2.243-10.073 2.243-2.982 4.487-11.568 14.577-14.181 17.559-2.613 2.991-5.226 3.361-9.704 1.117-4.477-2.243-18.908-6.97-36.02-22.226-13.313-11.878-22.304-26.54-24.916-31.027-2.613-4.486-.275-6.91 1.959-9.136 2.011-2.011 4.478-5.234 6.721-7.847 2.244-2.613 2.983-4.486 4.478-7.469 1.496-2.991.748-5.603-.369-7.847-1.118-2.243-10.073-24.289-13.812-33.253-3.636-8.732-7.331-7.546-10.073-7.692-2.613-.13-5.595-.155-8.586-.155-2.991 0-7.839 1.118-11.947 5.604-4.108 4.486-15.677 15.324-15.677 37.361s16.047 43.344 18.29 46.335c2.243 2.991 31.585 48.225 76.51 67.632 10.684 4.615 19.029 7.374 25.535 9.437 10.727 3.412 20.49 2.931 28.208 1.779 8.604-1.289 26.498-10.838 30.228-21.298 3.73-10.46 3.73-19.433 2.613-21.298-1.117-1.865-4.108-2.991-8.586-5.234l.008-.017Z" clip-rule="evenodd"/></svg></span><div><p class="carta-paso">01 · Donde conversas</p><h3>WhatsApp</h3><p>Fotos, audios y preguntas desde el WhatsApp de siempre.</p></div></li>
-          <li class="carta-h c-n8n" style="--n:1"><span class="carta-logo"><svg viewBox="0 0 228 120" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M204 48C192.817 48 183.42 40.3514 180.756 30H153.248C147.382 30 142.376 34.241 141.412 40.0272L140.425 45.9456C139.489 51.5648 136.646 56.4554 132.626 60C136.646 63.5446 139.489 68.4352 140.425 74.0544L141.412 79.9728C142.376 85.759 147.382 90 153.248 90H156.756C159.42 79.6486 168.817 72 180 72C193.255 72 204 82.7452 204 96C204 109.255 193.255 120 180 120C168.817 120 159.42 112.351 156.756 102H153.248C141.516 102 131.504 93.5181 129.575 81.9456L128.588 76.0272C127.624 70.241 122.618 66 116.752 66H107.244C104.58 76.3514 95.183 84 84 84C72.817 84 63.4204 76.3514 60.7561 66H47.2439C44.5796 76.3514 35.183 84 24 84C10.7452 84 0 73.2548 0 60C0 46.7452 10.7452 36 24 36C35.183 36 44.5796 43.6486 47.2439 54H60.7561C63.4204 43.6486 72.817 36 84 36C95.183 36 104.58 43.6486 107.244 54H116.752C122.618 54 127.624 49.759 128.588 43.9728L129.575 38.0544C131.504 26.4819 141.516 18 153.248 18L180.756 18C183.42 7.64864 192.817 0 204 0C217.255 0 228 10.7452 228 24C228 37.2548 217.255 48 204 48ZM204 36C210.627 36 216 30.6274 216 24C216 17.3726 210.627 12 204 12C197.373 12 192 17.3726 192 24C192 30.6274 197.373 36 204 36ZM24 72C30.6274 72 36 66.6274 36 60C36 53.3726 30.6274 48 24 48C17.3726 48 12 53.3726 12 60C12 66.6274 17.3726 72 24 72ZM96 60C96 66.6274 90.6274 72 84 72C77.3726 72 72 66.6274 72 60C72 53.3726 77.3726 48 84 48C90.6274 48 96 53.3726 96 60ZM192 96C192 102.627 186.627 108 180 108C173.373 108 168 102.627 168 96C168 89.3726 173.373 84 180 84C186.627 84 192 89.3726 192 96Z" fill="#ea4b71"/></svg></span><div><p class="carta-paso">02 · El que ordena</p><h3>n8n</h3><p>Conecta todo, las 24 horas.</p></div></li>
-          <li class="carta-h c-cl" style="--n:2"><span class="carta-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></svg></span><div><p class="carta-paso">03 · El que entiende</p><h3>Claude</h3><p>Lee la boleta y entiende la pregunta.</p></div></li>
-          <li class="carta-h c-fu" style="--n:3"><span class="carta-logo"><span class="fudo-marca" aria-hidden="true">fudo</span></span><div><p class="carta-paso">04 · Tus datos</p><h3>Fudo</h3><p>Ventas, caja y gastos de tu local.</p></div></li>
-          <li class="carta-h c-el" style="--n:4"><span class="carta-logo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#F5F2ED"><path d="M5 0h5v24H5V0zM14 0h5v24h-5V0z"></path></svg></span><div><p class="carta-paso">05 · La voz · opcional</p><h3>ElevenLabs</h3><p>Respuestas en notas de voz, si las quieres.</p></div></li>
-        </ol>
+      <div class="orb-info" aria-live="polite">
+        <p class="eyebrow">Con qué funciona Auxilia</p>
+        <h2 id="orq-tit">Cinco herramientas, una sola conversación</h2>
+        <div class="orb-ficha"><p class="rot">Toca un punto</p><h3>Auxilia</h3><p class="tx">Recibe tu mensaje, lo entiende, busca en tu sistema y te responde.</p></div>
+      </div>
+      <div class="orb" role="group" aria-label="Herramientas de Auxilia y lo que hace cada una">
+        <svg class="orb-l" viewBox="0 0 930 930" aria-hidden="true"><g class="anillos"><circle cx="465" cy="465" r="400"/><circle cx="465" cy="465" r="306"/><circle cx="465" cy="465" r="190"/></g><g class="rayos" transform="translate(465 465)"><path data-k="wa" data-via="wa" d="M0 0L0 -190"/><path data-k="cl" data-via="cl" d="M0 0L171 -71"/><path data-k="fu" data-via="fu" d="M0 0L119 129"/><path data-k="el" data-via="el" d="M0 0L-120 129"/><path data-k="n8" data-via="n8" d="M0 0L-171 -71"/><path data-k="foto" data-via="wa" d="M0 -190L-173 -260"/><path data-k="audio" data-via="wa" d="M0 -190L173 -260"/><path data-k="texto" data-via="wa" d="M0 -190L0 -400"/><path data-k="preg" data-via="cl" d="M171 -71L305 0"/><path data-k="clas" data-via="cl" d="M171 -71L381 -127"/><path data-k="ventas" data-via="fu" d="M119 129L158 262"/><path data-k="caja" data-via="fu" d="M119 129L297 268"/><path data-k="prop" data-via="fu" d="M119 129L381 127"/><path data-k="gastos" data-via="fu" d="M119 129L0 400"/><path data-k="resp" data-via="el" d="M-120 129L-247 323"/><path data-k="plan" data-via="n8" d="M-171 -71L-381 -127"/><path data-k="avis" data-via="n8" d="M-171 -71L-305 0"/></g><g class="gira"><circle cx="465" cy="65" r="5" transform="rotate(26 465 465)"/><circle cx="465" cy="65" r="5" transform="rotate(113 465 465)"/><circle cx="465" cy="65" r="5" transform="rotate(216 465 465)"/><circle cx="465" cy="65" r="5" transform="rotate(300 465 465)"/></g><g class="gira rev"><circle cx="471" cy="771" r="5"/><circle cx="465" cy="159" r="5" transform="rotate(70 465 465)"/></g></svg>
+        <button type="button" class="orb-c" aria-label="Pausar el movimiento"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#iso"/></svg></button>
+          <button type="button" class="orb-n orb-h" data-k="wa" data-via="wa" data-rot="Donde conversas" data-tx="Fotos, audios y preguntas desde el WhatsApp de siempre." aria-pressed="false" aria-label="WhatsApp" style="left:50.00%;top:29.57%"><span aria-hidden="true"><svg viewBox="0 0 360 362" aria-hidden="true"><path fill="#25D366" fill-rule="evenodd" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Zm-126.79 275.788h-.06c-26.73-.008-52.952-7.194-75.831-20.765l-5.44-3.231-56.391 14.791 15.05-54.981-3.542-5.638c-14.912-23.721-22.793-51.139-22.776-79.286.035-82.14 66.867-148.973 149.051-148.973 39.793.017 77.198 15.53 105.328 43.695 28.131 28.157 43.61 65.596 43.593 105.398-.035 82.149-66.867 148.982-148.982 148.982v.008Zm81.719-111.577c-4.478-2.243-26.497-13.073-30.606-14.568-4.108-1.496-7.09-2.243-10.073 2.243-2.982 4.487-11.568 14.577-14.181 17.559-2.613 2.991-5.226 3.361-9.704 1.117-4.477-2.243-18.908-6.97-36.02-22.226-13.313-11.878-22.304-26.54-24.916-31.027-2.613-4.486-.275-6.91 1.959-9.136 2.011-2.011 4.478-5.234 6.721-7.847 2.244-2.613 2.983-4.486 4.478-7.469 1.496-2.991.748-5.603-.369-7.847-1.118-2.243-10.073-24.289-13.812-33.253-3.636-8.732-7.331-7.546-10.073-7.692-2.613-.13-5.595-.155-8.586-.155-2.991 0-7.839 1.118-11.947 5.604-4.108 4.486-15.677 15.324-15.677 37.361s16.047 43.344 18.29 46.335c2.243 2.991 31.585 48.225 76.51 67.632 10.684 4.615 19.029 7.374 25.535 9.437 10.727 3.412 20.49 2.931 28.208 1.779 8.604-1.289 26.498-10.838 30.228-21.298 3.73-10.46 3.73-19.433 2.613-21.298-1.117-1.865-4.108-2.991-8.586-5.234l.008-.017Z" clip-rule="evenodd"/></svg></span></button>
+          <button type="button" class="orb-n orb-h" data-k="cl" data-via="cl" data-rot="El que entiende" data-tx="Lee la boleta y entiende la pregunta." aria-pressed="false" aria-label="Claude" style="left:68.39%;top:42.37%"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></svg></span></button>
+          <button type="button" class="orb-n orb-h" data-k="fu" data-via="fu" data-rot="Tus datos" data-tx="Ventas, caja y gastos de tu local." aria-pressed="false" aria-label="Fudo" style="left:62.80%;top:63.87%"><span aria-hidden="true"><span class="fudo-marca" aria-hidden="true">fudo</span></span></button>
+          <button type="button" class="orb-n orb-h" data-k="el" data-via="el" data-rot="La voz · opcional" data-tx="Respuestas en notas de voz, si las quieres." aria-pressed="false" aria-label="ElevenLabs" style="left:37.10%;top:63.87%"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#0F3B47"><path d="M5 0h5v24H5V0zM14 0h5v24h-5V0z"></path></svg></span></button>
+          <button type="button" class="orb-n orb-h" data-k="n8" data-via="n8" data-rot="El que ordena" data-tx="Conecta todo, las 24 horas." aria-pressed="false" aria-label="n8n" style="left:31.61%;top:42.37%"><span aria-hidden="true"><svg viewBox="0 0 228 120" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M204 48C192.817 48 183.42 40.3514 180.756 30H153.248C147.382 30 142.376 34.241 141.412 40.0272L140.425 45.9456C139.489 51.5648 136.646 56.4554 132.626 60C136.646 63.5446 139.489 68.4352 140.425 74.0544L141.412 79.9728C142.376 85.759 147.382 90 153.248 90H156.756C159.42 79.6486 168.817 72 180 72C193.255 72 204 82.7452 204 96C204 109.255 193.255 120 180 120C168.817 120 159.42 112.351 156.756 102H153.248C141.516 102 131.504 93.5181 129.575 81.9456L128.588 76.0272C127.624 70.241 122.618 66 116.752 66H107.244C104.58 76.3514 95.183 84 84 84C72.817 84 63.4204 76.3514 60.7561 66H47.2439C44.5796 76.3514 35.183 84 24 84C10.7452 84 0 73.2548 0 60C0 46.7452 10.7452 36 24 36C35.183 36 44.5796 43.6486 47.2439 54H60.7561C63.4204 43.6486 72.817 36 84 36C95.183 36 104.58 43.6486 107.244 54H116.752C122.618 54 127.624 49.759 128.588 43.9728L129.575 38.0544C131.504 26.4819 141.516 18 153.248 18L180.756 18C183.42 7.64864 192.817 0 204 0C217.255 0 228 10.7452 228 24C228 37.2548 217.255 48 204 48ZM204 36C210.627 36 216 30.6274 216 24C216 17.3726 210.627 12 204 12C197.373 12 192 17.3726 192 24C192 30.6274 197.373 36 204 36ZM24 72C30.6274 72 36 66.6274 36 60C36 53.3726 30.6274 48 24 48C17.3726 48 12 53.3726 12 60C12 66.6274 17.3726 72 24 72ZM96 60C96 66.6274 90.6274 72 84 72C77.3726 72 72 66.6274 72 60C72 53.3726 77.3726 48 84 48C90.6274 48 96 53.3726 96 60ZM192 96C192 102.627 186.627 108 180 108C173.373 108 168 102.627 168 96C168 89.3726 173.373 84 180 84C186.627 84 192 89.3726 192 96Z" fill="#ea4b71"/></svg></span></button>
+          <button type="button" class="orb-n" data-k="foto" data-via="wa" data-rot="Lo que le mandas" data-tx="La sacas con el teléfono y la compra queda anotada." aria-pressed="false" aria-label="Foto de la boleta" style="left:31.40%;top:22.04%"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></button>
+          <button type="button" class="orb-n" data-k="audio" data-via="wa" data-rot="Lo que le mandas" data-tx="Le hablas como a una persona, sin formato especial." aria-pressed="false" aria-label="Nota de voz" style="left:68.60%;top:22.04%"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span></button>
+          <button type="button" class="orb-n" data-k="texto" data-via="wa" data-rot="Lo que le mandas" data-tx="Escribes la compra o la pregunta, y responde ahí mismo." aria-pressed="false" aria-label="Mensaje" style="left:50.00%;top:6.99%"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span></button>
+          <button type="button" class="orb-n" data-k="preg" data-via="cl" data-rot="Lo que interpreta" data-tx="Entiende “¿cómo vamos?” y sabe qué dato buscar." aria-pressed="false" aria-label="Tu pregunta" style="left:82.80%;top:50.00%"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.7-.9 1.4M12 16.5v.1"/></svg></span></button>
+          <button type="button" class="orb-n" data-k="clas" data-via="cl" data-rot="Lo que interpreta" data-tx="Propone la categoría de cada compra, y tú confirmas." aria-pressed="false" aria-label="Clasificación" style="left:90.97%;top:36.34%"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg></span></button>
+          <button type="button" class="orb-n" data-k="ventas" data-via="fu" data-rot="Lo que consulta" data-tx="Cuánto vendiste, tu ticket promedio y lo más vendido." aria-pressed="false" aria-label="Ventas" style="left:66.99%;top:78.17%"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7"/></svg></span></button>
+          <button type="button" class="orb-n" data-k="caja" data-via="fu" data-rot="Lo que consulta" data-tx="El total del día, separado por medio de pago." aria-pressed="false" aria-label="Cierre de caja" style="left:81.94%;top:78.82%"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M3 11h18M7 15h4"/></svg></span></button>
+          <button type="button" class="orb-n" data-k="prop" data-via="fu" data-rot="Lo que consulta" data-tx="Cuánta hubo y cuánta entró por tarjeta, para pagarle a tu equipo." aria-pressed="false" aria-label="Propinas" style="left:90.97%;top:63.66%"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.9 9.200c-.4-1-1.5-1.7-2.9-1.7-1.7 0-3 .9-3 2.2 0 3.1 6 1.5 6 4.6 0 1.3-1.3 2.2-3 2.2-1.4 0-2.5-.7-2.9-1.700M12 6v12"/></svg></span></button>
+          <button type="button" class="orb-n" data-k="gastos" data-via="fu" data-rot="Lo que registra" data-tx="La compra confirmada queda en tu sistema." aria-pressed="false" aria-label="Gastos" style="left:50.00%;top:93.01%"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></span></button>
+          <button type="button" class="orb-n" data-k="resp" data-via="el" data-rot="Opcional" data-tx="Si tienes las manos ocupadas, la respuesta llega en audio." aria-pressed="false" aria-label="Respuesta hablada" style="left:23.44%;top:84.73%"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></span></button>
+          <button type="button" class="orb-n" data-k="plan" data-via="n8" data-rot="Lo que guarda" data-tx="Cada compra queda también en una planilla." aria-pressed="false" aria-label="Planilla de respaldo" style="left:9.03%;top:36.34%"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 15h16M10 4v16"/></svg></span></button>
+          <button type="button" class="orb-n" data-k="avis" data-via="n8" data-rot="Siempre andando" data-tx="Funciona aunque el computador del local esté apagado." aria-pressed="false" aria-label="Las 24 horas" style="left:17.20%;top:50.00%"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span></button>
       </div>
       <p class="capa-meta"><span class="meta-logo" role="img" aria-label="Meta"><i class="fa-brands fa-meta" aria-hidden="true"></i><span aria-hidden="true">Meta</span></span><span>Los mensajes viajan por la plataforma oficial de WhatsApp Business de Meta.</span></p>
-      <p class="nucleo-pista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 7-6 2-2 6z"/></svg><span class="t-hover">Pasa el cursor sobre el núcleo para ver cómo funciona</span><span class="t-toque">Toca el núcleo para abrirlo o cerrarlo</span></p>
     </div>
   </section>
 
-  <section class="cierre" id="demo">
+  <section class="segura" id="seguridad" aria-labelledby="seg-tit">
     <div class="envoltura">
-      <div class="vidrio" data-tile="130" role="img" aria-label="Auxilia" title="Toca para repetir" data-logo="/auxilia/vidrio-auxilia.png" data-fondo="#0A2830" data-placa="#0D3440" data-tinta="#D08A55"><img class="quieto" src="/auxilia/vidrio-auxilia.png" alt=""></div>
-      <div class="cierre-der">
-        <h2>Míralo responder preguntas de tu propio local</h2>
-        <p class="lead">Una demo de 30 minutos con las preguntas de tu negocio.</p>
-        <span class="meta-logo meta-cierre" role="img" aria-label="Tech Provider de Meta" title="Tech Provider de Meta"><i class="fa-brands fa-meta" aria-hidden="true"></i><span aria-hidden="true">Meta</span></span>
-        <div class="cierre-acc">
-          <a class="btn btn-oro" href="https://wa.me/56997442005?text=Hola%2C%20vi%20la%20tarjeta%20del%20asistente%20de%20WhatsApp%20y%20quiero%20agendar%20la%20demo%20de%2030%20minutos." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Escríbenos por WhatsApp</a>
-          <p class="contacto-sec">WhatsApp <b>+56 9 9744 2005</b></p>
+      <div class="seg-txt"><p class="eyebrow">Seguridad y datos</p><h2 id="seg-tit">Tus números, solo para quien tú decides</h2><a class="seg-pol" href="https://fsconsultory.com/privacidad/">Política de privacidad<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="llave" data-onda>
+        <div class="ll-cab"><b>¿Quién le escribe a Auxilia?</b><span class="candado"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arco" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="9" rx="2.5"/></svg></span></div>
+        <div class="ll-ico" aria-hidden="true">
+          <svg class="i-base" viewBox="0 0 120 120"><use href="#iso"/></svg>
+          <svg class="i-si" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l3 3M14 9l2 2"/></svg>
+          <svg class="i-medio" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-4 3-6 6.5-6s6.1 2 6.5 6M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2 .8 3.2 2.7 3.5 5.5"/></svg>
+          <svg class="i-no" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.5-4.2 3.5-6.5 7.5-6.5s7 2.3 7.5 6.5"/></svg>
+        </div>
+        <div class="ll-pie" aria-live="polite"><b class="est">Toca una opción</b><span class="det">Cada número tiene su permiso.</span></div>
+        <div class="ll-op" role="group" aria-label="Quién escribe">
+          <button type="button" aria-pressed="false" data-tipo="si" data-ok="Acceso completo" data-tx="Ventas, caja, propinas y compras.">Dueño</button>
+          <button type="button" aria-pressed="false" data-tipo="medio" data-ok="Solo anota" data-tx="Registra compras, sin ver las cifras.">Equipo</button>
+          <button type="button" aria-pressed="false" data-tipo="no" data-ok="Sin acceso" data-tx="No recibe ningún dato.">Desconocido</button>
         </div>
       </div>
+    </div>
+    <div class="pasa" role="group" aria-label="Cómo cuidamos tus datos">
+      <div class="pasa-riel"><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Tú confirmas cada compra</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Cada local por separado</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Claves cifradas, nunca por chat</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Tus datos no se venden</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Pide ver, corregir o borrar tus datos</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Respuesta en 30 días</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Ley 19.628, vigente hoy</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Ley 21.719, desde octubre de 2027</li></ul><ul aria-hidden="true"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Tú confirmas cada compra</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Cada local por separado</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Claves cifradas, nunca por chat</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Tus datos no se venden</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Pide ver, corregir o borrar tus datos</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Respuesta en 30 días</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Ley 19.628, vigente hoy</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Ley 21.719, desde octubre de 2027</li></ul></div>
+      <button type="button" class="pasa-pausa" aria-pressed="false" aria-label="Pausar las etiquetas"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M9 6v12M15 6v12"/><path class="p2" d="M8 5.5l10 6.5-10 6.5z"/></svg></button>
+    </div>
+  </section>
+
+  <section class="reunion" id="demo" aria-labelledby="reu-tit">
+    <div class="envoltura">
+      <p class="reu-disp"><i aria-hidden="true"></i>Demo gratis de 30 minutos</p>
+      <a class="reu-boton" href="https://wa.me/56997442005?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Auxilia%20y%20quiero%20agendar%20una%20reuni%C3%B3n." target="_blank" rel="noopener" aria-describedby="reu-tx">
+        <span class="reu-tit" id="reu-tit" role="heading" aria-level="2"><span>Agendemos una</span> <span>reunión</span></span>
+        <span class="reu-flecha" data-onda aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </a>
+      <form class="reu-form" hidden>
+        <fieldset><legend>¿Qué día te acomoda?</legend><div class="chips dias"></div></fieldset>
+        <fieldset><legend>¿En qué horario?</legend><div class="chips"><label><input type="radio" name="hora" value="en la mañana"><span data-onda>Mañana</span></label><label><input type="radio" name="hora" value="en la tarde"><span data-onda>Tarde</span></label><label><input type="radio" name="hora" value="después de las 18:00"><span data-onda>Después de las 18:00</span></label></div></fieldset>
+        <button type="submit" class="btn btn-oro" disabled><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Elige día y horario</span></button>
+        <p class="reu-nota">Se abre WhatsApp con el mensaje listo. Te confirmamos la hora por ahí.</p>
+      </form>
+      <p class="reu-tx" id="reu-tx">Míralo responder preguntas de tu propio local.</p>
+      <p class="reu-num">WhatsApp <b>+56 9 9744 2005</b></p>
     </div>
   </section>
 <dialog class="dlg-cita" id="dlg-cita" aria-label="Testimonio de Claudio Acevedo, dueño de Terraza Abril"><div class="dlg-dentro"><button class="dlg-cerrar" type="button" aria-label="Cerrar">×</button><figure class="cita"><blockquote>Antes me pasaba horas ordenando boletas y sabía lo que había gastado recién a fin de mes. Ahora el equipo manda la foto por WhatsApp y yo le pregunto al asistente cómo va el negocio cuando quiero. <em>Gano tiempo y tengo el control de mis gastos.</em></blockquote><figcaption><span class="ini">CA</span><div><b>Claudio Acevedo</b><span>Dueño de Terraza Abril</span></div></figcaption></figure></div></dialog>
@@ -1178,11 +1353,19 @@ footer .envoltura{align-items:center}
   <a class="btn btn-oro" tabindex="-1" href="https://wa.me/56997442005?text=Hola%2C%20vi%20la%20p%C3%A1gina%20del%20asistente%20de%20WhatsApp%20y%20quiero%20agendar%20la%20demo%20de%2030%20minutos." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Agenda tu demo por WhatsApp</a>
 </div>
 
-<footer>
+
+
+<footer class="pie">
   <div class="envoltura">
-    <a class="pie-marca" href="#inicio" aria-label="Auxilia"><svg class="iso-mini" aria-hidden="true"><use href="#iso"/></svg><b>auxilia</b></a>
-    <span class="meta-logo" role="img" aria-label="Tech Provider de Meta" title="Tech Provider de Meta"><i class="fa-brands fa-meta" aria-hidden="true"></i><span aria-hidden="true">Meta</span></span>
-    <a href="https://fsconsultory.com">fsconsultory.com</a>
+    <div class="pie-logo"><div class="vidrio" data-tile="104" role="img" aria-label="Auxilia" title="Toca para repetir" data-logo="/auxilia/vidrio-auxilia.png" data-fondo="#0A2830" data-placa="#0D3440" data-tinta="#D08A55"><img class="quieto" src="/auxilia/vidrio-auxilia.png" alt=""></div></div>
+    <nav aria-label="Secciones"><a href="#capacidades">Qué hace</a><a href="#boleta">Pruébalo</a><a href="#caso">Caso de éxito</a><a href="#herramientas">Herramientas</a><a href="#seguridad">Seguridad</a></nav>
+    <div class="redes">
+      <a data-onda href="https://wa.me/56997442005" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 18.800z"/><path d="M9 8.500c0 3.5 3 6.5 6.5 6.500l.8-1.7-2.1-1-.9.8c-1-.5-1.9-1.4-2.4-2.400l.8-.9-1-2.100z"/></svg></a>
+      <a data-onda href="https://www.instagram.com/fsconsultory/" target="_blank" rel="noopener" aria-label="Instagram de FSConsultory"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.400v.01"/></svg></a>
+      <a data-onda href="https://fsconsultory.com" aria-label="Sitio de FSConsultory"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.500c2.5 2.5 3.5 5.3 3.5 8.500s-1 6-3.5 8.500c-2.5-2.5-3.5-5.3-3.5-8.500s1-6 3.5-8.500z"/></svg></a>
+    </div>
+    <form class="pie-form"><label class="oculto" for="pie-local">Nombre de tu local</label><input id="pie-local" type="text" maxlength="60" autocomplete="organization" placeholder="Nombre de tu local"><button type="submit" data-onda>Escríbenos</button></form>
+    <p class="pie-fin"><span>© 2026 FSConsultory SpA</span><a href="https://fsconsultory.com/privacidad/">Privacidad</a><span class="meta-logo" role="img" aria-label="Tech Provider de Meta" title="Tech Provider de Meta"><i class="fa-brands fa-meta" aria-hidden="true"></i><span aria-hidden="true">Meta</span></span></p>
   </div>
 </footer>
 
@@ -1257,7 +1440,7 @@ footer .envoltura{align-items:center}
       pintar(t.getAttribute('data-escena'), true);
     });
   });
-  pintar('compra', false);
+  pintar('ventas', false);
 })();
 </script>
 <script>
@@ -1274,190 +1457,8 @@ footer .envoltura{align-items:center}
     fija.querySelector('a').tabIndex = on ? 0 : -1;
   }
   new IntersectionObserver(function (e) { pasoHero = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; ver(); }).observe(acc);
-  new IntersectionObserver(function (e) { enCierre = e[0].isIntersecting; ver(); }, { rootMargin: '0px 0px -10% 0px' }).observe(cierre);
+  new IntersectionObserver(function (e) { enCierre = e[0].isIntersecting || e[0].boundingClientRect.top < 0; ver(); }, { rootMargin: '0px 0px -10% 0px' }).observe(cierre);
 })();
-</script>
-<script>
-/* Qué hace: las tarjetas se reparten sobre la grilla al hacer scroll.
-   Idea de "Card Deal" (ReactHive, 21st.dev); implementación propia sin dependencias.
-   Escritorio: la escena queda fija y cada carta sube desde una esquina inferior, casi de canto,
-   se endereza y se asienta en su celda; la luz de atrás crece con cada carta.
-   Celular: cada carta cae al entrar en pantalla. Con "reducir movimiento", todo queda quieto. */
-(function () {
-  var sec = document.getElementById('capacidades');
-  if (!sec) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.documentElement.classList.add('deal-js');
-  var pista = sec.querySelector('.deal-pista');
-  var cartas = Array.prototype.slice.call(sec.querySelectorAll('.capacidad'));
-  var luz = sec.querySelector('.deal-luz');
-  var N = cartas.length;
-  var grande = window.matchMedia('(min-width: 921px) and (min-height: 640px)');
-
-  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  function ease(t) { return 1 - Math.pow(1 - t, 3); }
-
-  // Desde dónde sale cada carta: alterna esquina inferior izquierda y derecha.
-  cartas.forEach(function (c, i) {
-    var lado = i % 2 ? 1 : -1;
-    c.style.setProperty('--dx', (lado * 40) + 'vw');
-    c.style.setProperty('--ry', (lado * -35) + 'deg');
-    c.style.setProperty('--rz', (lado * 28) + 'deg');
-  });
-
-  // ---- Escritorio: guiado por el scroll ----
-  var raf = 0;
-  function pintar() {
-    raf = 0;
-    var r = pista.getBoundingClientRect();
-    var recorrido = Math.max(1, pista.offsetHeight - window.innerHeight);
-    var p = clamp(-r.top / recorrido, 0, 1);            // 0 al entrar, 1 al terminar
-    var avance = p * (N + 0.4);
-    var asentadas = 0;
-    cartas.forEach(function (c, i) {
-      var t = ease(clamp(avance - i, 0, 1));
-      if (t >= 0.999) asentadas++;
-      var lado = i % 2 ? 1 : -1, q = 1 - t;
-      c.style.opacity = String(clamp(t * 1.6, 0, 1));
-      c.style.transform =
-        'translate3d(' + (lado * 42 * q) + 'vw,' + (62 * q) + 'vh,0)' +
-        ' rotateX(' + (72 * q) + 'deg) rotateY(' + (-lado * 38 * q) + 'deg) rotateZ(' + (lado * 30 * q) + 'deg)' +
-        ' skewY(' + (lado * 8 * q) + 'deg) scale(' + (0.7 + 0.3 * t) + ')';
-    });
-    if (luz) luz.style.setProperty('--luz', String(0.15 + 0.85 * Math.min(1, avance / N)));
-  }
-  function alScroll() { if (!raf) raf = requestAnimationFrame(pintar); }
-
-  // ---- Celular: cada carta cae al aparecer ----
-  // La posición se mide sin la transformación (offsetTop), porque la carta escondida está fuera de pantalla.
-  var grilla = sec.querySelector('.grilla');
-  var io = null;
-  function revisar() {
-    var base = grilla.getBoundingClientRect().top;
-    cartas.forEach(function (c) {
-      if (!c.classList.contains('lista') && base + c.offsetTop < window.innerHeight * 0.88) c.classList.add('lista');
-    });
-  }
-  function modoCelular() {
-    cartas.forEach(function (c) { c.style.transform = ''; c.style.opacity = ''; c.classList.add('cae'); });
-    if (luz) luz.style.setProperty('--luz', '1');
-    io = { disconnect: function () { window.removeEventListener('scroll', revisar); } };
-    window.addEventListener('scroll', revisar, { passive: true });
-    revisar();
-  }
-
-  function aplicar() {
-    if (grande.matches) {
-      if (io) { io.disconnect(); io = null; }
-      cartas.forEach(function (c) { c.classList.remove('cae', 'lista'); });
-      window.addEventListener('scroll', alScroll, { passive: true });
-      window.addEventListener('resize', alScroll);
-      pintar();
-    } else {
-      window.removeEventListener('scroll', alScroll);
-      modoCelular();
-    }
-  }
-  if (grande.addEventListener) grande.addEventListener('change', aplicar);
-  aplicar();
-})();
-
-/* Caso real: crecimiento en ventas de cada mes contra el mismo mes de 2025 (datos de Fudo, sin montos).
-   Idea de "Wordmark Card Hero" (kedhareswer, 21st.dev); implementación propia.
-   null = mes aún sin medir: la tarjeta lo dice, no inventa una cifra. */
-(function () {
-  var MESES = [
-    // Fudo, ventas cerradas por día de negocio (06:00 a 06:00), medido el 18-dic-2026 (n8n, ejecución 4597)
-    { mes: 'Agosto', total: 12, jornada: 22, ticket: -6 },     // 25 jornadas cada año
-    { mes: 'Septiembre', total: 29, jornada: 4, ticket: 25 },  // 23 y 23
-    // Octubre: la venta bajó; la tarjeta destaca el ticket (subió) y deja la venta a la vista, más chica.
-    { mes: 'Octubre', total: -11, jornada: -11, ticket: 7, foco: 'ticket' },   // 25 jornadas en 2026, 26 en 2025
-    { mes: 'Noviembre', total: 20, jornada: 21, ticket: 1 }    // 25 y 25
-  ];
-  var caja = document.getElementById('meses');
-  if (!caja) return;
-  var abanico = caja.querySelector('.abanico');
-  var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // La marca llena el ancho y las tarjetas pisan la mitad baja de las letras.
-  var marca = caja.querySelector('.meses-marca');
-  function ajustar() {
-    marca.style.setProperty('--fs', '100px');
-    var l = marca.querySelectorAll('span'), dos = getComputedStyle(l[0]).display === 'block';
-    var ancho = dos ? Math.max(l[0].offsetWidth, l[1].offsetWidth) : l[0].offsetWidth + l[1].offsetWidth + 22;
-    marca.style.setProperty('--fs', (100 * caja.clientWidth * 0.97 / ancho).toFixed(1) + 'px');
-    var sello = caja.querySelector('.meses-sello'), arriba = sello.offsetTop + sello.offsetHeight + 10;
-    marca.style.top = arriba + 'px';
-    caja.style.setProperty('--sobre', Math.round(24 + marca.offsetHeight * (dos ? 0.84 : 0.6)) + 'px');
-  }
-  ajustar();
-  window.addEventListener('resize', ajustar);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
-  function pct(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%'; }
-
-  MESES.forEach(function (m, i) {
-    var a = document.createElement('article');
-    var foco = m.foco === 'ticket';
-    a.className = 'mes respira' + (m.total === null ? ' pendiente' : '') + (foco ? ' foco' : '');
-    var h = document.createElement('h4'); h.textContent = m.mes;
-    var anio = document.createElement('span'); anio.className = 'anio'; anio.textContent = '2026 contra ' + m.mes.toLowerCase() + ' 2025';
-    var principal = foco ? m.ticket : m.total;
-    var g = document.createElement('div'); g.className = 'grande' + (principal !== null && principal < 0 ? ' baja' : '');
-    g.textContent = principal === null ? '—' : pct(principal);
-    if (principal !== null) g.dataset.v = principal;
-    var vs = document.createElement('span'); vs.className = 'vs';
-    if (foco) vs.innerHTML = 'en ticket promedio: <b>cada cliente gastó más</b>';
-    else vs.textContent = m.total === null ? 'Por medir con los datos de Fudo' : 'en ventas del mes';
-    a.appendChild(h); a.appendChild(anio); a.appendChild(g); a.appendChild(vs);
-    if (m.total !== null) {
-      var det = document.createElement('div'); det.className = 'det';
-      (foco ? [['Venta del mes', m.total]] : [['Ventas por jornada', m.jornada], ['Ticket', m.ticket]]).forEach(function (d) {
-        if (d[1] === null) return;
-        var s = document.createElement('span'); s.textContent = d[0] + ' ' + pct(d[1]); det.appendChild(s);
-      });
-      a.appendChild(det);
-    }
-    var pie = document.createElement('div'); pie.className = 'pie';
-    var n = document.createElement('span'); n.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(MESES.length).padStart(2, '0');
-    var f = document.createElement('span'); f.textContent = 'Auxilia · Fudo';
-    pie.appendChild(n); pie.appendChild(f); a.appendChild(pie);
-    abanico.appendChild(a);
-  });
-
-  function contar() {
-    abanico.querySelectorAll('.grande[data-v]').forEach(function (b) {
-      var fin = parseFloat(b.dataset.v), t0 = null;
-      function paso(t) {
-        if (!t0) t0 = t;
-        var k = Math.min(1, (t - t0) / 1200), e = 1 - Math.pow(1 - k, 3);
-        b.textContent = pct(Math.round(fin * e));
-        if (k < 1) requestAnimationFrame(paso);
-      }
-      requestAnimationFrame(paso);
-    });
-  }
-  if (reducido) { caja.classList.add('visto'); return; }
-  abanico.querySelectorAll('.grande[data-v]').forEach(function (b) { b.textContent = '0%'; });
-  new IntersectionObserver(function (es, obs) {
-    if (es[0].isIntersecting) { caja.classList.add('visto'); setTimeout(contar, 500); obs.disconnect(); }
-  }, { threshold: 0.3 }).observe(caja);
-
-  // El abanico se inclina con el puntero y las sombras se mueven al lado contrario.
-  if (window.matchMedia('(hover: hover)').matches) {
-    var cartas = abanico.querySelectorAll('.mes');
-    caja.addEventListener('pointermove', function (e) {
-      var r = caja.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      abanico.style.setProperty('--tx', (x * 2).toFixed(2) + 'deg');
-      abanico.style.setProperty('--ty', (-y * 1.5).toFixed(2) + 'deg');
-      cartas.forEach(function (c) { c.style.setProperty('--sx', (-x * 12).toFixed(1) + 'px'); c.style.setProperty('--sy', (-y * 9).toFixed(1) + 'px'); });
-    });
-    caja.addEventListener('pointerleave', function () {
-      abanico.style.setProperty('--tx', '0deg'); abanico.style.setProperty('--ty', '0deg');
-      cartas.forEach(function (c) { c.style.setProperty('--sx', '0px'); c.style.setProperty('--sy', '0px'); });
-    });
-  }
-})();
-
 </script>
 <script>
 /* Presentación de Auxilia: planta del local viva detrás del teléfono, frase que rota y "Hoy en tu local".
@@ -1610,67 +1611,262 @@ footer .envoltura{align-items:center}
   }).observe(hero);
 })();
 </script>
-<script>
-/* Herramientas de Auxilia: el núcleo se abre en cinco tarjetas (idea de "Syntra Hero", Clevision, 21st.dev; implementación propia).
-   Con mouse: se abre al pasar sobre el núcleo y se cierra al salir de la escena. Sin mouse: se abre al aparecer y se alterna con un toque. */
-(function () {
-  var escena = document.getElementById('nucleo');
-  if (!escena) return;
-  var core = escena.querySelector('.nucleo-core');
-  var lineas = escena.querySelector('.nucleo-lineas');
-  var cartas = escena.querySelectorAll('.carta-h');
-  var conMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var NS = 'http://www.w3.org/2000/svg';
-
-  function trazar() {
-    lineas.textContent = '';
-    if (getComputedStyle(lineas).display === 'none') return;
-    var r = escena.getBoundingClientRect(), c = core.getBoundingClientRect();
-    var cx = c.left + c.width / 2 - r.left, cy = c.top + c.height * 0.55 - r.top;
-    lineas.setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height);
-    cartas.forEach(function (k) {
-      // posición final de la tarjeta (sin el desplazamiento de la animación)
-      var x = k.offsetLeft, y = k.offsetTop, w = k.offsetWidth, h = k.offsetHeight;
-      var tx, ty;
-      if (x + w < cx - 20) { tx = x + w; ty = y + h / 2; }
-      else if (x > cx + 20) { tx = x; ty = y + h / 2; }
-      else { tx = x + w / 2; ty = y; }
-      var mx = (cx + tx) / 2;
-      var d = Math.abs(ty - y - h / 2) < 1 && tx !== x + w / 2
-        ? 'M' + cx + ' ' + cy + ' C' + mx + ' ' + cy + ' ' + mx + ' ' + ty + ' ' + tx + ' ' + ty
-        : 'M' + cx + ' ' + cy + ' C' + cx + ' ' + (cy + ty) / 2 + ' ' + tx + ' ' + (cy + ty) / 2 + ' ' + tx + ' ' + ty;
-      ['l-base', 'l-flujo'].forEach(function (cl) {
-        var p = document.createElementNS(NS, 'path');
-        p.setAttribute('d', d); p.setAttribute('class', cl); p.setAttribute('pathLength', '1');
-        lineas.appendChild(p);
-      });
-    });
-  }
-
-  function abrir(si) {
-    if (si === escena.classList.contains('abierto')) return;
-    if (si) trazar();
-    // el trazado parte oculto y se dibuja en el cuadro siguiente
-    requestAnimationFrame(function () { escena.classList.toggle('abierto', si); });
-    core.setAttribute('aria-expanded', si ? 'true' : 'false');
-  }
-
-  core.addEventListener('click', function () { abrir(!escena.classList.contains('abierto')); });
-  core.addEventListener('focus', function () { if (conMouse) abrir(true); });
-  if (conMouse) {
-    core.addEventListener('pointerenter', function () { abrir(true); });
-    escena.addEventListener('pointerleave', function () { abrir(false); });
-  } else if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es, obs) {
-      if (es[0].isIntersecting) { abrir(true); obs.disconnect(); }
-    }, { threshold: 0.3 }).observe(escena);
-  }
-  window.addEventListener('resize', function () { if (escena.classList.contains('abierto')) trazar(); });
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) abrir(true);
-})();
-</script>
 <script>{const t=document.querySelector(".timbre");if(t)t.addEventListener("click",()=>{t.classList.remove("suena");void t.offsetWidth;t.classList.add("suena")})}</script>
 <script>{const d=document.getElementById("dlg-cita"),b=document.querySelector(".ver-cita");if(d&&b&&d.showModal){b.addEventListener("click",()=>d.showModal());d.querySelector(".dlg-cerrar").addEventListener("click",()=>d.close());d.addEventListener("click",e=>{if(e.target===d)d.close()})}}</script>
+<script>
+/* Qué hace: anillo de 6 tarjetas. Avanza solo cada 5 s mientras se ve, y deja de hacerlo apenas la persona lo usa. */
+(function () {
+  var s = document.getElementById('capacidades'); if (!s) return;
+  var esc = s.querySelector('.ronda-escena'), anillo = s.querySelector('.ronda-anillo'), cartas = [].slice.call(s.querySelectorAll('.carta'));
+  var tit = s.querySelector('.ronda-pie h3'), sub = s.querySelector('.ronda-pie p'), pts = s.querySelectorAll('.puntos i');
+  var paso = 0, N = cartas.length, reloj = null, visto = false, encima = false, usado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ir(p) {
+    paso = p; var i = ((p % N) + N) % N;
+    anillo.style.setProperty('--giro', (-60 * p) + 'deg');
+    cartas.forEach(function (c, k) { c.classList.toggle('activa', k === i); c.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+    [].forEach.call(pts, function (x, k) { x.classList.toggle('on', k === i); });
+    tit.textContent = cartas[i].dataset.t; sub.textContent = cartas[i].dataset.s;
+  }
+  function andar() { clearInterval(reloj); if (visto && !encima && !usado) reloj = setInterval(function () { ir(paso + 1); }, 5000); }
+  function usar(p) { usado = true; andar(); ir(p); }
+  s.querySelectorAll('.ronda-ctl button').forEach(function (b) { b.addEventListener('click', function () { s.querySelector('.ronda-pie').setAttribute('aria-live', 'polite'); usar(paso + Number(b.dataset.d)); }); });
+  cartas.forEach(function (c, k) { c.addEventListener('click', function () {
+    if (movido) return;
+    var d = (((k - paso) % N) + N) % N; if (d > N / 2) d -= N; if (d) usar(paso + d);
+  }); });
+  var x0 = null, movido = false;
+  esc.addEventListener('pointerdown', function (e) { x0 = e.clientX; movido = false; });
+  window.addEventListener('pointerup', function (e) { if (x0 === null) return; var d = e.clientX - x0; x0 = null; if (Math.abs(d) > 45) { movido = true; usar(paso + (d < 0 ? 1 : -1)); setTimeout(function () { movido = false; }, 60); } });
+  window.addEventListener('pointercancel', function () { x0 = null; });
+  esc.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { encima = true; andar(); } });
+  esc.addEventListener('pointerleave', function () { encima = false; andar(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visto = e[0].isIntersecting; andar(); }, { threshold: .4 }).observe(esc);
+  ir(0);
+})();
+/* Con qué funciona: al pasar o tocar un punto se enciende su recorrido y se explica en la ficha.
+   Adaptado de "AI Orchestration Orbit", (c) Chun Keat Lim, licencia MIT (21st.dev). */
+(function () {
+  var o = document.querySelector('.orb'); if (!o) return;
+  var n = [].slice.call(o.querySelectorAll('.orb-n')), l = [].slice.call(o.querySelectorAll('.rayos path')), c = o.querySelector('.orb-c');
+  var f = document.querySelector('.orb-ficha'), rot = f.querySelector('.rot'), h = f.querySelector('h3'), tx = f.querySelector('.tx'), base = [rot.textContent, h.textContent, tx.textContent], fijo = null;
+  function ver(b) {
+    var k = b && b.dataset.k, via = b && b.dataset.via, hub = k && k === via;
+    o.classList.toggle('elige', !!b);
+    n.forEach(function (x) { x.classList.toggle('on', x === b); x.classList.toggle('par', !!b && x !== b && (hub ? x.dataset.via === k : x.dataset.k === via)); });
+    l.forEach(function (x) { x.classList.toggle('on', !!b && (x.dataset.k === k || (hub ? x.dataset.via === k : x.dataset.k === via))); });
+    rot.textContent = b ? b.dataset.rot : base[0]; h.textContent = b ? b.getAttribute('aria-label') : base[1]; tx.textContent = b ? b.dataset.tx : base[2];
+  }
+  function fijar(b) { fijo = b; n.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); ver(b); }
+  n.forEach(function (b) {
+    b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') ver(b); });
+    b.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') ver(fijo); });
+    b.addEventListener('focus', function () { if (b.matches(':focus-visible')) ver(b); });
+    b.addEventListener('blur', function () { ver(fijo); });
+    b.addEventListener('click', function () { fijar(fijo === b ? null : b); });
+  });
+  c.addEventListener('click', function () { var q = o.classList.toggle('quieta'); c.setAttribute('aria-label', q ? 'Reanudar el movimiento' : 'Pausar el movimiento'); });
+  o.addEventListener('keydown', function (e) { if (e.key === 'Escape') fijar(null); });
+})();
+/* Pruébalo: eliges una compra, se imprime la boleta, la cortas y Auxilia la lee en el chat.
+   Adaptado de "Receipt Printer", (c) Emirhan Albayrak, licencia MIT (21st.dev). Versión sin dependencias.
+   Para cambiar los ejemplos: arreglo COMPRAS. El total lo suma el código. */
+(function () {
+  var esc = document.querySelector('.pb-escena');
+  if (!esc) return;
+  var COMPRAS = [
+    { boton: 'Verdulería', local: 'Verdulería San José', num: '0417', cat: 'Verduras y frutas', items: [['Tomate 10 kg', 15000], ['Cebolla 5 kg', 4500]] },
+    { boton: 'Carnicería', local: 'Carnicería Don Luis', num: '1182', cat: 'Carnes', items: [['Lomo 4 kg', 51600], ['Costillar 6 kg', 41400], ['Longaniza 3 kg', 20700]] },
+    { boton: 'Bebidas', local: 'Distribuidora El Valle', num: '2036', cat: 'Bebidas', items: [['Bebida 1,5 L x 12', 19200], ['Agua mineral x 24', 14400]] }
+  ];
+  var $ = function (s) { return esc.querySelector(s); };
+  var accion = $('.pb-accion'), papel = $('.pb-papel'), hoja = $('.pb-hoja'), chat = $('.pb-chat'), ops = $('.pb-op'), pant = $('.pb-total'), estado = $('.pb-estado');
+  var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var actual = 0, fase = 'lista', turno = 0;
+  var pesos = function (n) { return '$' + String(n).replace(/\B(?=(\d{3})+$)/g, '.'); };
+  var total = function (c) { return c.items.reduce(function (s, i) { return s + i[1]; }, 0); };
+  var TXT = { lista: ['Lista', 'Imprimir boleta'], imprimiendo: ['Imprimiendo', 'Imprimiendo…'], impresa: ['Córtala', 'Cortar y enviar'], cortada: ['Enviada', 'Probar con otra'] };
+
+  function a(f) {
+    fase = f; esc.dataset.fase = f;
+    estado.textContent = TXT[f][0]; accion.textContent = TXT[f][1];
+    accion.setAttribute('aria-disabled', f === 'imprimiendo' ? 'true' : 'false');
+    papel.setAttribute('aria-hidden', f === 'impresa' ? 'false' : 'true');
+  }
+  function el(tag, clase, txt) { var e = document.createElement(tag); if (clase) e.className = clase; if (txt != null) e.textContent = txt; return e; }
+  function fila(izq, der, clase) { var p = el('p', clase); p.appendChild(el('span', '', izq)); p.appendChild(el('span', '', der)); return p; }
+
+  function dibujar() {
+    var c = COMPRAS[actual], d = new Date();
+    hoja.textContent = '';
+    hoja.appendChild(el('p', 'c n', c.local));
+    hoja.appendChild(el('p', 'c', 'Boleta de ejemplo'));
+    hoja.appendChild(el('hr'));
+    hoja.appendChild(fila('N° ' + c.num, ('0' + d.getDate()).slice(-2) + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + d.getFullYear()));
+    hoja.appendChild(el('hr'));
+    c.items.forEach(function (i) { hoja.appendChild(fila(i[0], pesos(i[1]))); });
+    hoja.appendChild(el('hr'));
+    hoja.appendChild(fila('Total', pesos(total(c)), 't'));
+    var b = '', x = 0;
+    for (var k = 0; k < 55; k++) { var w = [1.3, 2.6, 1.3, 3.2, 0, 2][(k * 13 + Number(c.num) + (k * k) % 7) % 6]; b += '<rect x="' + x + '" width="' + w + '" height="34"/>'; x += 4; }
+    hoja.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 220 34" preserveAspectRatio="none" fill="#2a2926" aria-hidden="true">' + b + '</svg>');
+    hoja.appendChild(el('p', 'c', 'Gracias por su compra'));
+    papel.setAttribute('aria-label', 'Boleta de ' + c.local);
+    pant.textContent = pesos(total(c));
+  }
+  function poner(x, y, r) { papel.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + (r || 0) + 'deg)'; }
+  function guardar() { papel.getAnimations().forEach(function (n) { n.cancel(); }); papel.style.transform = 'translateY(-101%)'; papel.style.opacity = ''; }
+
+  function imprimir() {
+    guardar(); dibujar(); vaciar(); a('imprimiendo');
+    if (quieto) { poner(0, 0); return a('impresa'); }
+    // El motor: una línea, una pausa, la siguiente
+    var N = 17, pesosL = [], suma = 0, t = 0, kf = [{ transform: 'translateY(-101%)', offset: 0 }];
+    for (var i = 0; i < N; i++) { var w = 1 + ((i * 7) % 5) * .13 + (i === 4 || i === 8 || i === 13 ? .9 : 0); pesosL.push(w); suma += w; }
+    pesosL.forEach(function (w, i) {
+      var tr = 'translateY(' + (-101 * (1 - (i + 1) / N)).toFixed(2) + '%)';
+      kf.push({ transform: tr, offset: (t + Math.min(.62, w * .6)) / suma });
+      t += w; kf.push({ transform: tr, offset: Math.min(1, t / suma) });
+    });
+    var yo = ++turno;
+    papel.animate(kf, { duration: 2300, fill: 'forwards' }).finished.then(function (n) {
+      if (yo !== turno) return; poner(0, 0); n.cancel(); a('impresa');
+    }, function () {});
+  }
+
+  function enviar() {
+    a('cortada');
+    if (navigator.vibrate) { try { navigator.vibrate([8, 14, 12]); } catch (e) {} }
+    var yo = ++turno, movil = matchMedia('(max-width:860px)').matches;
+    var fin = function () { if (yo !== turno) return; papel.getAnimations().forEach(function (n) { n.cancel(); }); papel.style.transform = 'translateY(-101%)'; papel.style.opacity = '0'; conversar(yo); };
+    if (quieto) return fin();
+    var desde = papel.style.transform, p = papel.getBoundingClientRect(), c = chat.getBoundingClientRect();
+    var hacia = movil ? 'translate(60px,150px) rotate(4deg) scale(.35)'
+      : 'translate(' + (c.right - 100 - (p.left + p.width / 2)) + 'px,' + (c.top + 20 - p.top + 30) + 'px) rotate(3deg) scale(.4)';
+    papel.animate([{ transform: desde, opacity: 1 }, { transform: 'translate(0,34px) rotate(-2.2deg)', opacity: 1, offset: .3, easing: 'cubic-bezier(.5,0,.2,1)' }, { transform: hacia, opacity: 1, offset: .9 }, { transform: hacia, opacity: 0 }], { duration: 950, fill: 'forwards' }).finished.then(fin, function () {});
+  }
+
+  /* ---- Chat ---- */
+  function vaciar() { chat.textContent = ''; esc.classList.remove('chat'); chat.appendChild(el('p', 'pb-vacio', 'Corta la boleta y mándasela a Auxilia.')); }
+  function bajar() { chat.scrollTop = chat.scrollHeight; }
+  function burbuja(txt, mio) {
+    var m = el('div', 'pb-m' + (mio ? ' yo' : ''));
+    txt.split('*').forEach(function (s, i) { m.appendChild(i % 2 ? el('b', '', s) : document.createTextNode(s)); });
+    chat.appendChild(m); bajar(); return m;
+  }
+  function responder(yo, txt, botones) {
+    var p = el('div', 'pb-m pb-puntos'); p.innerHTML = '<i></i><i></i><i></i>'; chat.appendChild(p); bajar();
+    setTimeout(function () {
+      if (yo !== turno) return;
+      p.remove(); burbuja(txt);
+      if (!botones) return;
+      var g = el('div', 'pb-bot');
+      botones.forEach(function (b) {
+        var k = el('button', '', b[0]); k.type = 'button';
+        k.addEventListener('click', function () { if (yo !== turno) return; g.remove(); burbuja(b[0], true); b[1](); });
+        g.appendChild(k);
+      });
+      chat.appendChild(g); bajar();
+    }, quieto ? 0 : 1100);
+  }
+  function conversar(yo) {
+    var c = COMPRAS[actual], tot = pesos(total(c));
+    chat.textContent = ''; esc.classList.add('chat');
+    var m = burbuja('Compra de hoy', true), f = el('div', 'pb-foto'), copia = hoja.cloneNode(true);
+    f.setAttribute('aria-hidden', 'true'); f.appendChild(copia); m.insertBefore(f, m.firstChild);
+    var anotar = function () { responder(yo, 'Listo. Quedó anotada en *' + c.cat + '*, en tu sistema y en la planilla de respaldo.'); };
+    responder(yo, 'Leí la boleta de *' + c.local + '*: ' + c.items.length + ' ítems.\n*Total ' + tot + '* · ' + c.cat + ' · Efectivo\n\n¿La anoto?', [
+      ['Sí, anotar', anotar],
+      ['Corregir', function () {
+        responder(yo, '¿Qué corrijo?', [['La pagué con débito', function () {
+          responder(yo, 'Corregido: pagada con *débito*.\n*Total ' + tot + '* · ' + c.cat + '\n\n¿La anoto?', [['Sí, anotar', anotar]]);
+        }]]);
+      }]
+    ]);
+  }
+
+  /* ---- Controles ---- */
+  COMPRAS.forEach(function (c, i) {
+    var b = el('button', '', c.boton); b.type = 'button'; b.setAttribute('role', 'radio');
+    b.addEventListener('click', function () { if (fase !== 'imprimiendo') elegir(i, true); });
+    b.addEventListener('keydown', function (e) {
+      var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!d || fase === 'imprimiendo') return;
+      e.preventDefault(); elegir((i + d + COMPRAS.length) % COMPRAS.length, true); ops.children[actual].focus();
+    });
+    ops.appendChild(b);
+  });
+  function elegir(i, ya) {
+    actual = i;
+    [].forEach.call(ops.children, function (b, k) { b.setAttribute('aria-checked', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
+    turno++;
+    if (ya) imprimir();
+  }
+  accion.addEventListener('click', function () {
+    if (fase === 'lista') imprimir();
+    else if (fase === 'impresa') enviar();
+    else if (fase === 'cortada') elegir((actual + 1) % COMPRAS.length, true);
+  });
+
+  /* Tirar del papel, solo con mouse: en pantallas táctiles arrastrar sigue moviendo la página */
+  var t0 = null;
+  papel.addEventListener('pointerdown', function (e) {
+    if (fase !== 'impresa' || e.pointerType !== 'mouse' || e.button !== 0) return;
+    e.preventDefault(); papel.setPointerCapture(e.pointerId); papel.style.transition = ''; t0 = { x: e.clientX, y: e.clientY };
+  });
+  papel.addEventListener('pointermove', function (e) {
+    if (!t0) return;
+    var dx = e.clientX - t0.x, dy = e.clientY - t0.y;
+    if (dy > 74) { t0 = null; return enviar(); }
+    poner(dx * .03, dy < 0 ? dy * .06 : dy * .24, Math.max(-2.4, Math.min(2.4, -dx * .014 * Math.max(0, dy) / 74)));
+  });
+  function soltar() { if (!t0) return; t0 = null; papel.style.transition = 'transform .35s cubic-bezier(.3,1.6,.5,1)'; poner(0, 0); setTimeout(function () { papel.style.transition = ''; }, 360); }
+  papel.addEventListener('pointerup', soltar); papel.addEventListener('pointercancel', soltar);
+
+  elegir(0, false); dibujar(); vaciar(); a('lista');
+  if ('IntersectionObserver' in window) {
+    var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { o.disconnect(); if (fase === 'lista') setTimeout(function () { if (fase === 'lista') imprimir(); }, 350); } }, { threshold: .35 });
+    o.observe(esc);
+  }
+})();
+/* Onda desde el punto que se toca (idea de "Material Design 3 Ripple", Hossain Jahed, 21st.dev). */
+(function () {
+  function onda(el, x, y) {
+    var r = el.getBoundingClientRect(), g = document.createElement('span'), d = 2.4 * Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y));
+    g.className = 'gota'; g.setAttribute('aria-hidden', 'true'); g.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + d + 'px;height:' + d + 'px'; el.appendChild(g);
+    setTimeout(function () { g.classList.add('fuera'); }, 380); setTimeout(function () { g.remove(); }, 820);
+  }
+  document.addEventListener('pointerdown', function (e) { var el = e.target.closest && e.target.closest('[data-onda]'); if (!el) return; var r = el.getBoundingClientRect(); onda(el, e.clientX - r.left, e.clientY - r.top); });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && e.target.matches && e.target.matches('button[data-onda],a[data-onda]')) onda(e.target, e.target.offsetWidth / 2, e.target.offsetHeight / 2); });
+})();
+/* Seguridad: una tarjeta que muestra el permiso real de cada tipo de número. */
+(function () {
+  var l = document.querySelector('.llave'); if (!l) return;
+  var est = l.querySelector('.est'), det = l.querySelector('.det'), op = l.querySelectorAll('.ll-op button');
+  op.forEach(function (b) { b.addEventListener('click', function () { op.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); l.dataset.tipo = b.dataset.tipo; est.textContent = b.dataset.ok; det.textContent = b.dataset.tx; }); });
+  var c = document.querySelector('.pasa'), p = c.querySelector('.pasa-pausa');
+  p.addEventListener('click', function () { var q = c.classList.toggle('quieta'); p.setAttribute('aria-pressed', q ? 'true' : 'false'); p.setAttribute('aria-label', q ? 'Reanudar las etiquetas' : 'Pausar las etiquetas'); });
+})();
+/* Agendar: día y horario viajan en un mensaje de WhatsApp. No se guarda nada en la página. */
+(function () {
+  var s = document.getElementById('demo'), f = s && s.querySelector('.reu-form'); if (!f) return;
+  var bot = s.querySelector('.reu-boton'), env = f.querySelector('[type=submit]'), dias = f.querySelector('.dias');
+  var FER = ['1-1', '1-5', '21-5', '16-7', '15-8', '18-9', '19-9', '12-10', '31-10', '1-11', '8-12', '25-12'];
+  var hoy = new Date(), n = 0;
+  for (var i = 1; n < 6 && i < 20; i++) {
+    var d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + i, 12);
+    if (d.getDay() % 6 === 0 || FER.indexOf(d.getDate() + '-' + (d.getMonth() + 1)) >= 0) continue; n++;
+    var largo = d.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''), sem = d.toLocaleDateString('es-CL', { weekday: 'long' }), dm = d.toLocaleDateString('es-CL', { day: 'numeric', month: 'short' }).replace('.', '').replace('-', ' ');
+    var l = document.createElement('label'); l.innerHTML = '<input type="radio" name="dia"><span data-onda><b></b> <small></small></span>';
+    l.firstChild.value = largo; l.querySelector('b').textContent = sem.charAt(0).toUpperCase() + sem.slice(1); l.querySelector('small').textContent = dm; dias.appendChild(l);
+  }
+  function val(k) { var x = f.querySelector('[name=' + k + ']:checked'); return x && x.value; }
+  bot.addEventListener('click', function (e) { if (s.classList.contains('abierta')) { e.preventDefault(); return; } e.preventDefault(); setTimeout(function () { s.classList.add('abierta'); f.hidden = false; bot.removeAttribute('href'); f.querySelector('input').focus({ preventScroll: true }); }, 260); });
+  f.addEventListener('change', function () { var ok = val('dia') && val('hora'); env.disabled = !ok; env.querySelector('span').textContent = ok ? 'Pedir esta hora por WhatsApp' : (val('dia') ? 'Elige un horario' : 'Elige un día'); });
+  f.addEventListener('submit', function (e) { e.preventDefault(); if (!val('dia') || !val('hora')) return; window.open('https://wa.me/56997442005?text=' + encodeURIComponent('Hola, vi la página de Auxilia y quiero agendar una reunión. Me acomoda el ' + val('dia') + ', ' + val('hora') + '.'), '_blank', 'noopener'); });
+  var p = document.querySelector('.pie-form');
+  if (p) p.addEventListener('submit', function (e) { e.preventDefault(); var v = p.querySelector('input').value.trim(); window.open('https://wa.me/56997442005?text=' + encodeURIComponent(v ? 'Hola, soy de ' + v + ' y quiero conocer Auxilia.' : 'Hola, quiero conocer Auxilia.'), '_blank', 'noopener'); });
+})();
+</script>
 <script src="/vidrio.js" defer></script>
 </body>
 </html>
