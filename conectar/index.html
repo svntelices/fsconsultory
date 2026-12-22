@@ -74,9 +74,11 @@
     try { data = JSON.parse(event.data); } catch (e) { return; }
     if (!data || data.type !== 'WA_EMBEDDED_SIGNUP') return;
     if (String(data.event || '').indexOf('FINISH') === 0) {
-      sesion = { event: data.event, waba_id: data.data && data.data.waba_id,
-                 phone_number_id: data.data && data.data.phone_number_id,
-                 business_id: data.data && data.data.business_id };
+      const d = data.data || {};
+      // v4 trae waba_id; v5 lo reemplaza por messaging_account_ids (lista)
+      sesion = { event: data.event, waba_id: d.waba_id || (d.messaging_account_ids || [])[0],
+                 phone_number_id: d.phone_number_id, business_id: d.business_id,
+                 is_on_biz_app: d.is_on_biz_app };
     } else if (data.event === 'CANCEL') {
       avisar('Quedó a medias. Puedes volver a intentarlo cuando quieras.');
     } else if (data.event === 'ERROR') {
@@ -115,8 +117,9 @@
       config_id: CONFIG_ID,
       response_type: 'code',
       override_default_response_type: true,
-      // featureType activa la coexistencia en v4. En v5 viene activa por defecto: quitarlo si la configuración es v5.
-      extras: { setup: {}, featureType: 'whatsapp_business_app_onboarding' }
+      // 22-dic: sin "version" Meta abría el flujo normal (pedía verificar el número por SMS).
+      // v4 explícito + featureType = coexistencia (el número de la app WhatsApp Business entra al flujo de coexistencia).
+      extras: { setup: {}, featureType: 'whatsapp_business_app_onboarding', sessionInfoVersion: '3', version: 'v4' }
     });
   });
 </script>
